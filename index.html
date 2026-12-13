@@ -298,7 +298,7 @@ document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{L=b.dataset.l
 /* ---- Tải dữ liệu, đăng nhập ---- */
 function showErr(k){$("loginErr").hidden=false;$("loginErr").dataset.k=k;$("errTitle").textContent=t(k);$("errHelp").textContent=" "+t(k+"Help");}
 function ready(e){if(!e||!e.keys||!e.ct)throw new Error("bad");ENC=e;$("manual").hidden=true;$("loginBtn").disabled=false;applyLang();}
-fetch("data.json").then(r=>{if(!r.ok)throw 0;return r.json();}).then(ready).catch(()=>{$("manual").hidden=false;applyLang();});
+fetch("data.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(ready).catch(()=>{$("manual").hidden=false;applyLang();});
 $("file").onchange=e=>e.target.files[0].text().then(s=>ready(JSON.parse(s))).catch(()=>alert(t("badFile")));
 $("loginForm").onsubmit=async e=>{
  e.preventDefault();$("loginErr").hidden=true;
