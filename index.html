@@ -187,7 +187,7 @@ const T={vi:{
  nav:"Mã hóa bình luận",navGuide:"Hướng dẫn",fullGuide:"Xem hướng dẫn mã hóa đầy đủ (mở tab mới)",navAria:"Điều hướng chính",navAria2:"Chuyển bình luận",sys:"Mã hóa bình luận",sysSub:"Pilot · Đánh đổi giữa phát triển du lịch và bảo tồn",
  loginTitle:"Đăng nhập người mã hóa",roleLabel:"Bạn là",coder1:"Người mã hóa 1",coder2:"Người mã hóa 2",pwLabel:"Mật khẩu",
  login:"Đăng nhập",checking:"Đang kiểm tra...",pwWrong:"Vai trò hoặc mật khẩu không đúng",pwWrongHelp:"Kiểm tra lại mật khẩu được cấp, hoặc liên hệ chủ nhiệm đề tài.",
- pwEmpty:"Chưa nhập mật khẩu",pwEmptyHelp:"Nhập mật khẩu được cấp rồi bấm Đăng nhập.",
+ pwEmpty:"Chưa nhập mật khẩu",local:"Bạn đang mở file trên máy",localHelp:"Hãy mở trang bằng đường link https://tieniudau.github.io/coding-pilot/ do chủ nhiệm đề tài gửi.",loadFail:"Không tải được dữ liệu",loadFailHelp:"Tải lại trang bằng Cmd/Ctrl + Shift + R. Nếu vẫn lỗi, chụp màn hình thông báo này gửi chủ nhiệm đề tài.",pwEmptyHelp:"Nhập mật khẩu được cấp rồi bấm Đăng nhập.",
  loading:"Đang tải dữ liệu...",loaded:(v,n)=>`Bộ dữ liệu ${v} · ${n} bình luận`,pickFile:"Không tải được dữ liệu tự động. Chọn file data.json:",
  badFile:"File không đúng định dạng data.json",noCrypto:"Trình duyệt không giải mã được",noCryptoHelp:"Mở trang qua https bằng Chrome, Edge, Firefox hoặc Safari bản mới.",
  logout:"Đăng xuất",comment:"Bình luận",of:(i,n)=>`Bình luận ${i}/${n}`,done:"Đã xong",todo:"Chưa xong",
@@ -213,7 +213,7 @@ const T={vi:{
  nav:"Comment coding",navGuide:"Guide",fullGuide:"Open the full coding guide (new tab)",navAria:"Main navigation",navAria2:"Move between comments",sys:"Comment coding",sysSub:"Pilot · Trade-offs between tourism development and conservation",
  loginTitle:"Coder sign-in",roleLabel:"You are",coder1:"Coder 1",coder2:"Coder 2",pwLabel:"Password",
  login:"Sign in",checking:"Checking...",pwWrong:"Role or password is incorrect",pwWrongHelp:"Check the password you were given, or contact the principal investigator.",
- pwEmpty:"Password missing",pwEmptyHelp:"Enter the password you were given, then select Sign in.",
+ pwEmpty:"Password missing",local:"You opened the file on your computer",localHelp:"Open the page through the link https://tieniudau.github.io/coding-pilot/ sent by the principal investigator.",loadFail:"Could not load the data",loadFailHelp:"Reload the page with Cmd/Ctrl + Shift + R. If it still fails, send a screenshot of this message to the principal investigator.",pwEmptyHelp:"Enter the password you were given, then select Sign in.",
  loading:"Loading data...",loaded:(v,n)=>`Dataset ${v} · ${n} comments`,pickFile:"Could not load the data automatically. Choose the data.json file:",
  badFile:"This file is not a valid data.json",noCrypto:"This browser cannot decrypt the data",noCryptoHelp:"Open the page over https in a recent Chrome, Edge, Firefox or Safari.",
  logout:"Sign out",comment:"Comment",of:(i,n)=>`Comment ${i}/${n}`,done:"Done",todo:"Not done",
@@ -299,7 +299,9 @@ document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{L=b.dataset.l
 /* ---- Tải dữ liệu, đăng nhập ---- */
 function showErr(k){$("loginErr").hidden=false;$("loginErr").dataset.k=k;$("errTitle").textContent=t(k);$("errHelp").textContent=" "+t(k+"Help");}
 function ready(e){if(!e||!e.keys||!e.ct)throw new Error("bad");ENC=e;$("manual").hidden=true;$("loginBtn").disabled=false;applyLang();}
-fetch("data.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(ready).catch(()=>{$("manual").hidden=false;applyLang();});
+// thêm ?t= để không bao giờ dùng data.json cũ trong cache; lỗi thì nói rõ nguyên nhân
+fetch("data.json?t="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(ready)
+ .catch(err=>{$("manual").hidden=false;applyLang();showErr(location.protocol==="file:"?"local":"loadFail");$("errHelp").textContent+=" ("+(err&&err.message||err)+")";});
 $("file").onchange=e=>e.target.files[0].text().then(s=>ready(JSON.parse(s))).catch(()=>alert(t("badFile")));
 $("loginForm").onsubmit=async e=>{
  e.preventDefault();$("loginErr").hidden=true;
