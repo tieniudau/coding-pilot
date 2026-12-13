@@ -109,7 +109,7 @@ details summary{cursor:pointer;color:var(--ueh-teal);font-size:13.5px;margin-top
 </style></head><body>
 <header class="u-header">
  <a class="logo" href="./" aria-label="UEH University">UEH</a>
- <nav data-i-aria="navAria"><a href="./" aria-current="page" data-i="nav"></a></nav>
+ <nav data-i-aria="navAria"><a href="./" aria-current="page" data-i="nav"></a><a href="guide.html" target="_blank" rel="noopener" data-i="navGuide"></a></nav>
  <span class="sp"></span>
  <span class="who" id="who" hidden></span>
  <button class="u-btn sm out" id="logout" type="button" hidden data-i="logout"></button>
@@ -174,7 +174,8 @@ details summary{cursor:pointer;color:var(--ueh-teal);font-size:13.5px;margin-top
    <div class="u-sec"><h2 id="gH" data-i="guide"></h2></div>
    <div class="bd"><ol class="rules" id="rules"></ol>
     <h3 style="font-size:15px;margin:14px 0 4px" data-i="defs"></h3><div class="defs" id="defs"></div>
-    <p class="help" style="margin-top:10px" data-i="keys"></p></div>
+    <p class="help" style="margin-top:10px" data-i="keys"></p>
+    <p style="margin:10px 0 0"><a href="guide.html" target="_blank" rel="noopener" data-i="fullGuide"></a></p></div>
   </section>
  </aside>
 </div>
@@ -183,7 +184,7 @@ details summary{cursor:pointer;color:var(--ueh-teal);font-size:13.5px;margin-top
 <script>
 "use strict";
 const T={vi:{
- nav:"Mã hóa bình luận",navAria:"Điều hướng chính",navAria2:"Chuyển bình luận",sys:"Mã hóa bình luận",sysSub:"Pilot · Đánh đổi giữa phát triển du lịch và bảo tồn",
+ nav:"Mã hóa bình luận",navGuide:"Hướng dẫn",fullGuide:"Xem hướng dẫn mã hóa đầy đủ (mở tab mới)",navAria:"Điều hướng chính",navAria2:"Chuyển bình luận",sys:"Mã hóa bình luận",sysSub:"Pilot · Đánh đổi giữa phát triển du lịch và bảo tồn",
  loginTitle:"Đăng nhập người mã hóa",roleLabel:"Bạn là",coder1:"Người mã hóa 1",coder2:"Người mã hóa 2",pwLabel:"Mật khẩu",
  login:"Đăng nhập",checking:"Đang kiểm tra...",pwWrong:"Vai trò hoặc mật khẩu không đúng",pwWrongHelp:"Kiểm tra lại mật khẩu được cấp, hoặc liên hệ chủ nhiệm đề tài.",
  pwEmpty:"Chưa nhập mật khẩu",pwEmptyHelp:"Nhập mật khẩu được cấp rồi bấm Đăng nhập.",
@@ -209,7 +210,7 @@ const T={vi:{
   "Xong thì bấm Tải kết quả (CSV) và gửi file cho chủ nhiệm đề tài."],
  footer:"Dữ liệu là bình luận YouTube công khai đã khử định danh, chỉ dùng cho nghiên cứu. Không chia sẻ mật khẩu và đường dẫn trang này."
 },en:{
- nav:"Comment coding",navAria:"Main navigation",navAria2:"Move between comments",sys:"Comment coding",sysSub:"Pilot · Trade-offs between tourism development and conservation",
+ nav:"Comment coding",navGuide:"Guide",fullGuide:"Open the full coding guide (new tab)",navAria:"Main navigation",navAria2:"Move between comments",sys:"Comment coding",sysSub:"Pilot · Trade-offs between tourism development and conservation",
  loginTitle:"Coder sign-in",roleLabel:"You are",coder1:"Coder 1",coder2:"Coder 2",pwLabel:"Password",
  login:"Sign in",checking:"Checking...",pwWrong:"Role or password is incorrect",pwWrongHelp:"Check the password you were given, or contact the principal investigator.",
  pwEmpty:"Password missing",pwEmptyHelp:"Enter the password you were given, then select Sign in.",
