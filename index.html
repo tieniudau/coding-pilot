@@ -135,6 +135,7 @@ details summary{cursor:pointer;color:var(--ueh-teal);font-size:13px}
  <div class="brand"><span class="mark" aria-hidden="true">UEH</span><i></i><div class="sys"><b data-i="sys"></b><span data-i="sysSub"></span></div></div>
  <form id="loginForm" novalidate>
   <h3 data-i="loginTitle"></h3>
+  <div class="u-field"><label for="cno" data-i="noLabel"></label><input class="u-input" id="cno" type="number" min="1" step="1" inputmode="numeric" style="width:120px"><p class="help" id="noHelp"></p></div>
   <div class="u-field"><label for="cname" data-i="nameLabel"></label><input class="u-input" id="cname" autocomplete="name"></div>
   <div class="u-field"><label for="cemail" data-i="emailLabel"></label><input class="u-input" id="cemail" type="email" autocomplete="email" inputmode="email"><p class="help" data-i="emailHelp"></p></div>
   <div class="u-alert err" id="loginErr" role="alert" hidden><div><b id="errTitle"></b><span id="errHelp"></span></div></div>
@@ -182,8 +183,9 @@ details summary{cursor:pointer;color:var(--ueh-teal);font-size:13px}
 "use strict";
 const T={vi:{
  nav:"Mã hóa bình luận",navGuide:"Hướng dẫn",fullGuide:"Xem hướng dẫn mã hóa đầy đủ (mở tab mới)",navAria:"Điều hướng chính",navAria2:"Chuyển bình luận",sys:"Mã hóa bình luận",sysSub:"Pilot · Đánh đổi giữa phát triển du lịch và bảo tồn",
- loginTitle:"Thông tin người mã hóa",nameLabel:"Họ và tên",emailLabel:"Email",emailHelp:"Email dùng để giao ngẫu nhiên phần bình luận của bạn. Lần sau nhập đúng email này để làm tiếp.",
- login:"Bắt đầu",badInfo:"Thông tin chưa hợp lệ",badInfoHelp:"Nhập họ tên và một email đúng định dạng.",
+ loginTitle:"Thông tin người mã hóa",nameLabel:"Họ và tên",emailLabel:"Email",noLabel:"Số thứ tự người mã hóa",noHelp:(k,a,b,m)=>`Do chủ nhiệm đề tài cấp. Mỗi người ${m} câu nối tiếp nhau: người 1 làm câu 1–${m}, người 2 làm câu ${m+1}–${2*m}…, hết danh sách thì quay lại đầu.`+(k?` Số ${k}: câu ${a}–${b}.`:""),
+ emailHelp:"Lần sau nhập đúng số thứ tự và email này để làm tiếp.",
+ login:"Bắt đầu",badInfo:"Thông tin chưa hợp lệ",badInfoHelp:"Nhập số thứ tự (từ 1), họ tên và một email đúng định dạng.",
  loading:"Đang tải dữ liệu...",loaded:(v,n,m)=>`Bộ dữ liệu ${v} · mỗi người mã hóa ${m} trong ${n} bình luận`,pickFile:"Không tải được dữ liệu tự động. Chọn file data.json:",
  badFile:"File không đúng định dạng data.json",local:"Bạn đang mở file trên máy",localHelp:"Hãy mở trang bằng đường link https://tieniudau.github.io/coding-pilot/ do chủ nhiệm đề tài gửi.",
  loadFail:"Không tải được dữ liệu",loadFailHelp:"Tải lại trang bằng Cmd/Ctrl + Shift + R. Nếu vẫn lỗi, chụp màn hình thông báo này gửi chủ nhiệm đề tài.",
@@ -195,7 +197,7 @@ const T={vi:{
  qOf:(k,n)=>`Câu hỏi ${k}/${n}`,backQ:"← Câu hỏi trước",allDone:"Đã mã hóa xong bình luận này",nextComment:"Bình luận tiếp →",editHint:"Bấm vào ô phía trên để sửa câu trả lời.",
  keysHint:"Phím 1–6 chọn đáp án · ← → chuyển bình luận",
  export:"Tải kết quả",exportConfirm:m=>`Còn ${m} bình luận chưa xong. Vẫn tải kết quả?`,guide:"Hướng dẫn",
- rules:["Làm độc lập: không trao đổi với người mã hóa khác, không dùng AI hay công cụ dịch khác.",
+ rules:["Nhập đúng số thứ tự được cấp: số thứ tự quyết định bạn làm những bình luận nào.","Làm độc lập: không trao đổi với người mã hóa khác, không dùng AI hay công cụ dịch khác.",
   "Mã hóa theo nội dung chữ của bình luận, không đoán ý ngoài câu chữ. Bối cảnh (điểm đến, video) chỉ giúp hiểu bình luận.",
   "Trả lời lần lượt từng câu hỏi; hướng dẫn ngắn nằm ngay dưới câu hỏi. Chọn Không ở câu Liên quan thì bình luận xong luôn.",
   "Phân vân giữa hai đáp án: chọn đáp án cụ thể hơn và ghi số bình luận vào sổ ghi chú.",
@@ -206,8 +208,9 @@ const T={vi:{
   "Xong thì bấm Tải kết quả và gửi file CSV cho chủ nhiệm đề tài."]
 },en:{
  nav:"Comment coding",navGuide:"Guide",fullGuide:"Open the full coding guide (new tab)",navAria:"Main navigation",navAria2:"Move between comments",sys:"Comment coding",sysSub:"Pilot · Trade-offs between tourism development and conservation",
- loginTitle:"Coder information",nameLabel:"Full name",emailLabel:"Email",emailHelp:"Your email is used to randomly assign your share of comments. Use the same email next time to continue.",
- login:"Start",badInfo:"Information is not valid",badInfoHelp:"Enter your full name and a valid email address.",
+ loginTitle:"Coder information",nameLabel:"Full name",emailLabel:"Email",noLabel:"Coder number",noHelp:(k,a,b,m)=>`Given by the principal investigator. Each coder takes ${m} consecutive comments: coder 1 takes 1–${m}, coder 2 takes ${m+1}–${2*m}…, wrapping back to the start at the end of the list.`+(k?` Number ${k}: comments ${a}–${b}.`:""),
+ emailHelp:"Use the same number and email next time to continue.",
+ login:"Start",badInfo:"Information is not valid",badInfoHelp:"Enter your number (from 1), full name and a valid email address.",
  loading:"Loading data...",loaded:(v,n,m)=>`Dataset ${v} · each coder codes ${m} of ${n} comments`,pickFile:"Could not load the data automatically. Choose the data.json file:",
  badFile:"This file is not a valid data.json",local:"You opened the file on your computer",localHelp:"Open the page through the link https://tieniudau.github.io/coding-pilot/ sent by the principal investigator.",
  loadFail:"Could not load the data",loadFailHelp:"Reload the page with Cmd/Ctrl + Shift + R. If it still fails, send a screenshot of this message to the principal investigator.",
@@ -219,7 +222,7 @@ const T={vi:{
  qOf:(k,n)=>`Question ${k}/${n}`,backQ:"← Previous question",allDone:"This comment is fully coded",nextComment:"Next comment →",editHint:"Select a box above to change an answer.",
  keysHint:"Keys 1–6 choose an answer · ← → move between comments",
  export:"Download results",exportConfirm:m=>`${m} comments are not done yet. Download results anyway?`,guide:"Guide",
- rules:["Work independently: do not discuss with other coders, and do not use AI or other translation tools.",
+ rules:["Enter the number you were given: it decides which comments you code.","Work independently: do not discuss with other coders, and do not use AI or other translation tools.",
   "Code what the comment says; do not guess beyond the words. Context (destination, video) only helps you understand the comment.",
   "Answer the questions one by one; a short guide sits under each question. If Relevant is No, the comment is done.",
   "If torn between two answers, choose the more specific one and note the comment number in your log.",
@@ -258,11 +261,12 @@ const $=id=>document.getElementById(id);
 let L=localStorage.getItem("coding_pilot_lang")==="en"?"en":"vi",DATA=null,D=null,me=null,ans={},i=0,step=0;
 const t=k=>T[L][k],LI=()=>L==="vi"?0:1;
 
-/* ---- Giao ngẫu nhiên theo email: băm FNV-1a → hạt giống → xáo trộn Fisher–Yates → lấy per_coder câu đầu ---- */
+/* ---- Giao nối tiếp theo vòng: người số k làm m câu bắt đầu từ vị trí (k-1)*m, hết danh sách thì quay lại đầu ---- */
 function fnv(s){let h=0x811c9dc5;for(const c of new TextEncoder().encode(s)){h^=c;h=Math.imul(h,0x01000193)>>>0;}return h;}
-function rng(a){return()=>{a=(a+0x6D2B79F5)>>>0;let x=Math.imul(a^a>>>15,1|a);x=(x+Math.imul(x^x>>>7,61|x))^x;return((x^x>>>14)>>>0)/4294967296;};}
-function assigned(rows,email,m,version){const r=rng(fnv(version+"|"+email)),idx=rows.map((_,k)=>k);
- for(let k=idx.length-1;k>0;k--){const j=Math.floor(r()*(k+1));[idx[k],idx[j]]=[idx[j],idx[k]];}return idx.slice(0,m).map(k=>rows[k]);}
+function slice(rows,k,m){m=Math.min(m,rows.length);const s0=((k-1)*m)%rows.length;return Array.from({length:m},(_,j)=>rows[(s0+j)%rows.length]);}
+function range(k,m,n){m=Math.min(m,n);const a=((k-1)*m)%n+1,b=(a-1+m-1)%n+1;return [a,b];}
+function noHelp(){const k=parseInt($("cno").value,10),m=DATA?DATA.per_coder:90,n=DATA?DATA.rows.length:0;
+ const [a,b]=k>=1&&n?range(k,m,n):[0,0];$("noHelp").textContent=t("noHelp")(k>=1&&n?k:0,a,b,Math.min(m,n||m));}
 
 /* ---- Ngôn ngữ giao diện ---- */
 function applyLang(){
@@ -274,7 +278,7 @@ function applyLang(){
  $("dataStatus").textContent=DATA?t("loaded")(DATA.version,DATA.rows.length,Math.min(DATA.per_coder,DATA.rows.length)):($("manual").hidden?t("loading"):"");
  const k=$("loginErr").dataset.k;if(!$("loginErr").hidden&&k){$("errTitle").textContent=t(k);$("errHelp").textContent=" "+t(k+"Help");}
  $("rules").replaceChildren(...t("rules").map(s=>{const x=document.createElement("li");x.textContent=s;return x;}));
- if(D){$("who").textContent=me.name;render();}
+ noHelp();if(D){$("who").textContent=`#${me.no} · ${me.name}`;render();}
 }
 document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{L=b.dataset.lang;localStorage.setItem("coding_pilot_lang",L);applyLang();});
 
@@ -285,17 +289,20 @@ function ready(e){if(!e||!Array.isArray(e.rows)||!e.version)throw new Error("bad
 fetch("data.json?t="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(ready)
  .catch(err=>{$("manual").hidden=false;applyLang();showErr(location.protocol==="file:"?"local":"loadFail");$("errHelp").textContent+=" ("+(err&&err.message||err)+")";});
 $("file").onchange=e=>e.target.files[0].text().then(s=>ready(JSON.parse(s))).catch(()=>alert(t("badFile")));
-try{const m=JSON.parse(localStorage.getItem("coding_pilot_me")||"null");if(m){$("cname").value=m.name;$("cemail").value=m.email;}}catch(_){}
+try{const m=JSON.parse(localStorage.getItem("coding_pilot_me")||"null");if(m){$("cname").value=m.name;$("cemail").value=m.email;if(m.no)$("cno").value=m.no;}}catch(_){}
+$("cno").oninput=noHelp;
 $("loginForm").onsubmit=e=>{
  e.preventDefault();$("loginErr").hidden=true;
- const name=$("cname").value.trim(),email=$("cemail").value.trim().toLowerCase();
- if(name.length<2||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){showErr("badInfo");(name.length<2?$("cname"):$("cemail")).focus();return;}
- me={name,email,id:"coder_"+fnv(email).toString(16).padStart(8,"0")};localStorage.setItem("coding_pilot_me",JSON.stringify({name,email}));
- D={...DATA,rows:assigned(DATA.rows,email,DATA.per_coder,DATA.version)};ans=JSON.parse(localStorage.getItem(key())||"{}");i=D.rows.length-1;
+ const no=parseInt($("cno").value,10),name=$("cname").value.trim(),email=$("cemail").value.trim().toLowerCase();
+ const bad=!(no>=1)?"cno":name.length<2?"cname":!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)?"cemail":"";
+ if(bad){showErr("badInfo");$(bad).focus();return;}
+ // mã = số thứ tự + băm email: hai người lỡ nhập trùng số vẫn không đè kết quả của nhau
+ me={no,name,email,id:"coder_"+String(no).padStart(2,"0")+"_"+fnv(email).toString(16).padStart(8,"0").slice(0,4)};localStorage.setItem("coding_pilot_me",JSON.stringify({no,name,email}));
+ D={...DATA,rows:slice(DATA.rows,no,DATA.per_coder)};ans=JSON.parse(localStorage.getItem(key())||"{}");i=D.rows.length-1;
  $("login").hidden=true;$("app").hidden=false;$("who").hidden=false;$("logout").hidden=false;
  $("jumpTo").max=D.rows.length;applyLang();nextTodo();
 };
-$("logout").onclick=()=>{$("guide").hidden=true;D=null;me=null;ans={};$("app").hidden=true;$("who").hidden=true;$("logout").hidden=true;$("login").hidden=false;$("cname").focus();};
+$("logout").onclick=()=>{$("guide").hidden=true;D=null;me=null;ans={};$("app").hidden=true;$("who").hidden=true;$("logout").hidden=true;$("login").hidden=false;$("cno").focus();};
 
 /* ---- Mã hóa: từng câu hỏi một ---- */
 const key=()=>"coding_pilot_"+DATA.version+"_"+me.id;
@@ -355,8 +362,8 @@ function exportCsv(){
  const nd=D.rows.filter(d=>complete(ans[d.comment_id])).length;
  if(nd<D.rows.length&&!confirm(t("exportConfirm")(D.rows.length-nd)))return;
  const q=s=>/[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s,id=me.id;
- const cols=["comment_id",...LABELS.map(l=>id+"_"+l[0]),id+"_read_in",id+"_name",id+"_email"];
- const lines=[cols.join(",")].concat(D.rows.map(d=>{const a=ans[d.comment_id]||{};return [d.comment_id,...LABELS.map(l=>a[l[0]]||""),a._lang||"",q(me.name),q(me.email)].join(",");}));
+ const cols=["comment_id",...LABELS.map(l=>id+"_"+l[0]),id+"_read_in",id+"_no",id+"_name",id+"_email"];
+ const lines=[cols.join(",")].concat(D.rows.map(d=>{const a=ans[d.comment_id]||{};return [d.comment_id,...LABELS.map(l=>a[l[0]]||""),a._lang||"",me.no,q(me.name),q(me.email)].join(",");}));
  const u=document.createElement("a");u.href=URL.createObjectURL(new Blob(["﻿"+lines.join("\n")],{type:"text/csv"}));
  u.download=`ket_qua_${id}_${DATA.version}.csv`;document.body.appendChild(u);u.click();u.remove();}
 $("export").onclick=exportCsv;
