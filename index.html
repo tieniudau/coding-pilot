@@ -183,9 +183,9 @@ details summary{cursor:pointer;color:var(--ueh-teal);font-size:13px}
 "use strict";
 const T={vi:{
  nav:"Mã hóa bình luận",navGuide:"Hướng dẫn",fullGuide:"Xem hướng dẫn mã hóa đầy đủ (mở tab mới)",navAria:"Điều hướng chính",navAria2:"Chuyển bình luận",sys:"Mã hóa bình luận",sysSub:"Pilot · Đánh đổi giữa phát triển du lịch và bảo tồn",
- loginTitle:"Thông tin người mã hóa",nameLabel:"Họ và tên",emailLabel:"Email",turnLabel:"Lượt số",noHelp:(S,P,k,r,a,b)=>`Mỗi lượt ${S} bình luận. Vòng 1: lượt 1–${P} (phủ hết mẫu). Vòng 2: lượt ${P+1}–${2*P}, làm lại cùng bình luận nhưng do người khác. Một người làm được nhiều lượt, nhưng không nhận lượt k và k+${P}.`+(k?` Lượt ${k} (vòng ${r}): bình luận ${a}–${b}.`:""),
+ loginTitle:"Thông tin người mã hóa",nameLabel:"Họ và tên",emailLabel:"Email",turnLabel:"Lượt số",noHelp:(S,P,R,d,k,r,a,b)=>`Mỗi lượt ${S} bình luận. Vòng 1: lượt 1–${P}, phủ hết mẫu. Vòng 2: lượt ${P+1}–${P+R}, mã lại ${d} bình luận đầu sau ít nhất 1 tuần, không xem lại kết quả cũ.`+(k?` Lượt ${k} (vòng ${r}): bình luận ${a}–${b}.`:""),
  emailHelp:"Dùng cùng một email cho mọi lượt bạn làm.",
- login:"Bắt đầu",badInfo:"Thông tin chưa hợp lệ",badInfoHelp:"Nhập lượt số (từ 1), họ tên và một email đúng định dạng.",dupTurn:"Bạn đã mã hóa các bình luận này",dupTurnHelp:"Lượt này trùng bình luận với lượt bạn đã làm ở vòng khác. Hãy nhận lượt khác.",
+ login:"Bắt đầu",badInfo:"Thông tin chưa hợp lệ",badInfoHelp:"Nhập lượt số (từ 1), họ tên và một email đúng định dạng.",badTurn:"Không có lượt này",badTurnHelp:"Kiểm tra lại số lượt: dòng gợi ý dưới ô Lượt số ghi các lượt hiện có.",dupTurn:"Bạn đã mã hóa các bình luận này",dupTurnHelp:"Lượt này trùng bình luận với lượt bạn đã làm ở vòng khác. Hãy nhận lượt khác.",
  loading:"Đang tải dữ liệu...",loaded:(v,n)=>`Bộ dữ liệu ${v} · ${n} bình luận`,pickFile:"Không tải được dữ liệu tự động. Chọn file data.json:",
  badFile:"File không đúng định dạng data.json",local:"Bạn đang mở file trên máy",localHelp:"Hãy mở trang bằng đường link https://tieniudau.github.io/coding-pilot/ do chủ nhiệm đề tài gửi.",
  loadFail:"Không tải được dữ liệu",loadFailHelp:"Tải lại trang bằng Cmd/Ctrl + Shift + R. Nếu vẫn lỗi, chụp màn hình thông báo này gửi chủ nhiệm đề tài.",
@@ -208,9 +208,9 @@ const T={vi:{
   "Xong thì bấm Tải kết quả và gửi file CSV cho chủ nhiệm đề tài."]
 },en:{
  nav:"Comment coding",navGuide:"Guide",fullGuide:"Open the full coding guide (new tab)",navAria:"Main navigation",navAria2:"Move between comments",sys:"Comment coding",sysSub:"Pilot · Trade-offs between tourism development and conservation",
- loginTitle:"Coder information",nameLabel:"Full name",emailLabel:"Email",turnLabel:"Turn number",noHelp:(S,P,k,r,a,b)=>`Each turn has ${S} comments. Round 1: turns 1–${P} (covers the whole sample). Round 2: turns ${P+1}–${2*P}, the same comments coded by someone else. You may take several turns, but not both turn k and k+${P}.`+(k?` Turn ${k} (round ${r}): comments ${a}–${b}.`:""),
+ loginTitle:"Coder information",nameLabel:"Full name",emailLabel:"Email",turnLabel:"Turn number",noHelp:(S,P,R,d,k,r,a,b)=>`Each turn has ${S} comments. Round 1: turns 1–${P}, covering the whole sample. Round 2: turns ${P+1}–${P+R}, the first ${d} comments coded again at least 1 week later, without looking at earlier answers.`+(k?` Turn ${k} (round ${r}): comments ${a}–${b}.`:""),
  emailHelp:"Use the same email for every turn you take.",
- login:"Start",badInfo:"Information is not valid",badInfoHelp:"Enter a turn number (from 1), your full name and a valid email address.",dupTurn:"You have already coded these comments",dupTurnHelp:"This turn has the same comments as a turn you did in another round. Please take another turn.",
+ login:"Start",badInfo:"Information is not valid",badInfoHelp:"Enter a turn number (from 1), your full name and a valid email address.",badTurn:"This turn does not exist",badTurnHelp:"Check the turn number: the note under the Turn number box lists the available turns.",dupTurn:"You have already coded these comments",dupTurnHelp:"This turn has the same comments as a turn you did in another round. Please take another turn.",
  loading:"Loading data...",loaded:(v,n)=>`Dataset ${v} · ${n} comments`,pickFile:"Could not load the data automatically. Choose the data.json file:",
  badFile:"This file is not a valid data.json",local:"You opened the file on your computer",localHelp:"Open the page through the link https://tieniudau.github.io/coding-pilot/ sent by the principal investigator.",
  loadFail:"Could not load the data",loadFailHelp:"Reload the page with Cmd/Ctrl + Shift + R. If it still fails, send a screenshot of this message to the principal investigator.",
@@ -265,10 +265,11 @@ const t=k=>T[L][k],LI=()=>L==="vi"?0:1;
 function fnv(s){let h=0x811c9dc5;for(const c of new TextEncoder().encode(s)){h^=c;h=Math.imul(h,0x01000193)>>>0;}return h;}
 /* ---- Lượt: mỗi vòng chia mẫu (đã xáo) thành P lượt liên tiếp, S câu/lượt, lượt cuối vòng nhận phần dư;
    lượt k thuộc vòng ceil(k/P), làm đúng các câu của vị trí (k-1)%P → mỗi vòng phủ hết mẫu một lần ---- */
-function turnInfo(k){const n=DATA.rows.length,S=Math.min(DATA.turn_size,n),P=Math.max(1,Math.floor(n/S)),p=(k-1)%P,a=p*S,b=p===P-1?n:a+S;
- return {S,P,p,a,b,round:Math.floor((k-1)/P)+1};}
+function turnInfo(k){const n=DATA.rows.length,S=Math.min(DATA.turn_size,n),P=Math.max(1,Math.floor(n/S)),dbl=Math.min(DATA.double||0,n),R=Math.ceil(dbl/S);
+ if(k<=P){const p=k-1,a=p*S;return {S,P,R,dbl,a,b:p===P-1?n:a+S,round:1,ok:k>=1};}
+ const p=k-P-1,a=p*S;return {S,P,R,dbl,a,b:Math.min(a+S,dbl),round:2,ok:p<R};}
 function noHelp(){if(!DATA)return;const k=parseInt($("cno").value,10),x=turnInfo(k>=1?k:1);
- $("noHelp").textContent=t("noHelp")(x.S,x.P,k>=1?k:0,x.round,x.a+1,x.b);}
+ $("noHelp").textContent=t("noHelp")(x.S,x.P,x.R,x.dbl,k>=1&&x.ok?k:0,x.round,x.a+1,x.b);}
 
 /* ---- Ngôn ngữ giao diện ---- */
 function applyLang(){
@@ -299,7 +300,9 @@ $("loginForm").onsubmit=e=>{
  const bad=!(turn>=1)?"cno":name.length<2?"cname":!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)?"cemail":"";
  if(bad){showErr("badInfo");$(bad).focus();return;}
  // mã = số thứ tự + băm email: hai người lỡ nhập trùng số vẫn không đè kết quả của nhau
- const id="coder_"+fnv(email).toString(16).padStart(8,"0").slice(0,6),x=turnInfo(turn);
+ // vòng 2 dùng mã khác: lưu riêng, không hiện câu trả lời vòng 1, xuất thành cột riêng để đo thống nhất với chính mình
+ const x=turnInfo(turn),id="coder_"+fnv(x.round===2?email+"#r2":email).toString(16).padStart(8,"0").slice(0,6);
+ if(!x.ok){showErr("badTurn");$("cno").focus();return;}
  const prev=JSON.parse(localStorage.getItem("coding_pilot_"+DATA.version+"_"+id)||"{}"),rows=DATA.rows.slice(x.a,x.b);
  // độc lập giữa hai vòng: không cho cùng người làm lại bình luận mình đã làm ở một lượt khác (chỉ kiểm được trên trình duyệt này)
  if(rows.some(r=>prev[r.comment_id]&&prev[r.comment_id]._turn&&prev[r.comment_id]._turn!==turn)){showErr("dupTurn");$("cno").focus();return;}
