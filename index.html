@@ -73,6 +73,7 @@ a{color:var(--ueh-teal)}
 .u-auth form{background:#fff;border-radius:var(--radius-md);padding:20px;width:340px;max-width:100%;display:flex;flex-direction:column;gap:12px}
 .u-auth h3{margin:0;font-size:17px;color:var(--ueh-teal)}
 .u-footer{background:var(--ueh-teal-700);color:#DCE9EA;padding:12px 24px;font-size:12.5px;flex:none}
+.u-footer a{color:#fff}
 /* Bố cục: thanh tiến độ/điều hướng ở trên; trái = bối cảnh + bình luận; phải = mã hóa; hướng dẫn = ngăn kéo bật/tắt */
 .bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--border);box-shadow:var(--shadow-1)}
 .barin{max-width:1280px;margin:0 auto;padding:8px 24px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -183,10 +184,12 @@ details summary{cursor:pointer;color:var(--ueh-teal);font-size:13px}
 </aside>
 </div>
 
+<footer class="u-footer"><span data-i="contact"></span>: Kenneth Tien Ngo · <a href="mailto:tiennt.3268@ueh.edu.vn">tiennt.3268@ueh.edu.vn</a></footer>
+
 <script>
 "use strict";
 const T={vi:{
- nav:"Kiểm tra nhãn",navGuide:"Hướng dẫn",fullGuide:"Xem bộ mã đầy đủ (mở tab mới)",navAria:"Điều hướng chính",navAria2:"Chuyển bình luận",sys:"Kiểm tra nhãn Claude",sysSub:"Pilot · Đánh đổi giữa phát triển du lịch và bảo tồn",
+ contact:"Liên hệ",nav:"Kiểm tra nhãn",navGuide:"Hướng dẫn",fullGuide:"Xem bộ mã đầy đủ (mở tab mới)",navAria:"Điều hướng chính",navAria2:"Chuyển bình luận",sys:"Kiểm tra nhãn Claude",sysSub:"Pilot · Đánh đổi giữa phát triển du lịch và bảo tồn",
  loginTitle:"Thông tin người kiểm tra",nameLabel:"Họ và tên",emailLabel:"Email",turnLabel:"Lượt số",noHelp:(S,P,R,d,k,r,a,b)=>`Mỗi lượt ${S} bình luận, gồm lượt 1–${P}.`+(k?` Lượt ${k}: bình luận ${a}–${b}.`:""),
  emailHelp:"Dùng cùng một email cho mọi lượt bạn làm.",
  login:"Bắt đầu",badInfo:"Thông tin chưa hợp lệ",badInfoHelp:"Nhập lượt số (từ 1), họ tên và một email đúng định dạng.",badTurn:"Không có lượt này",badTurnHelp:"Kiểm tra lại số lượt: dòng gợi ý dưới ô Lượt số ghi các lượt hiện có.",dupTurn:"Bạn đã mã hóa các bình luận này",dupTurnHelp:"Lượt này trùng bình luận với lượt bạn đã làm ở vòng khác. Hãy nhận lượt khác.",
@@ -211,7 +214,7 @@ const T={vi:{
   "Tiến độ tự lưu trong trình duyệt này: làm tiếp trên cùng máy, cùng trình duyệt, cùng email.",
   "Xong mỗi lượt (11 câu): bấm Tải kết quả và lưu file CSV vào thư mục Pilot."]
 },en:{
- nav:"Label check",navGuide:"Guide",fullGuide:"Open the full codebook (new tab)",navAria:"Main navigation",navAria2:"Move between comments",sys:"Checking Claude's labels",sysSub:"Pilot · Trade-offs between tourism development and conservation",
+ contact:"Contact",nav:"Label check",navGuide:"Guide",fullGuide:"Open the full codebook (new tab)",navAria:"Main navigation",navAria2:"Move between comments",sys:"Checking Claude's labels",sysSub:"Pilot · Trade-offs between tourism development and conservation",
  loginTitle:"Checker information",nameLabel:"Full name",emailLabel:"Email",turnLabel:"Turn number",noHelp:(S,P,R,d,k,r,a,b)=>`Each turn has ${S} comments; turns 1–${P}.`+(k?` Turn ${k}: comments ${a}–${b}.`:""),
  emailHelp:"Use the same email for every turn you take.",
  login:"Start",badInfo:"Information is not valid",badInfoHelp:"Enter a turn number (from 1), your full name and a valid email address.",badTurn:"This turn does not exist",badTurnHelp:"Check the turn number: the note under the Turn number box lists the available turns.",dupTurn:"You have already coded these comments",dupTurnHelp:"This turn has the same comments as a turn you did in another round. Please take another turn.",

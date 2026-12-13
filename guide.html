@@ -73,6 +73,7 @@ a{color:var(--ueh-teal)}
 .u-auth form{background:#fff;border-radius:var(--radius-md);padding:20px;width:340px;max-width:100%;display:flex;flex-direction:column;gap:12px}
 .u-auth h3{margin:0;font-size:17px;color:var(--ueh-teal)}
 .u-footer{background:var(--ueh-teal-700);color:#DCE9EA;padding:12px 24px;font-size:12.5px;flex:none}
+.u-footer a{color:#fff}
 /* Bố cục: thanh tiến độ/điều hướng ở trên; trái = bối cảnh + bình luận; phải = mã hóa; hướng dẫn = ngăn kéo bật/tắt */
 .bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--border);box-shadow:var(--shadow-1)}
 .barin{max-width:1280px;margin:0 auto;padding:8px 24px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -285,7 +286,7 @@ Yes = yes · No = no · Economy = economy · Environment = environment · Herita
 <li><b>Spanish readers:</b> <b>validation_ES.csv</b> has 40 comments <b>in the original only</b>. A Spanish reader codes them into the <code>native_…</code> columns following this guide, <b>without looking at the translation</b>. The team compares these labels with labels coded on the translation to check whether translation distorts the labels.</li>
 </ul>
 </main>
-<footer class="u-footer"><span lang="vi">Dữ liệu là bình luận YouTube công khai đã khử định danh, chỉ dùng cho nghiên cứu.</span><span lang="en">Data are de-identified public YouTube comments, for research use only.</span></footer>
+<footer class="u-footer"><span lang="vi">Dữ liệu là bình luận YouTube công khai đã khử định danh, chỉ dùng cho nghiên cứu.</span><span lang="en">Data are de-identified public YouTube comments, for research use only.</span> <span lang="vi">Liên hệ:</span><span lang="en">Contact:</span> Kenneth Tien Ngo · <a href="mailto:tiennt.3268@ueh.edu.vn">tiennt.3268@ueh.edu.vn</a></footer>
 <script>
 function setLang(L){document.documentElement.lang=L;localStorage.setItem("coding_pilot_lang",L);
  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===L));
