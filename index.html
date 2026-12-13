@@ -6,7 +6,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Token và component theo UEH UI/UX Design Guide v1.1 (mục 4.5, 7, Phụ lục A) */
-:root{--ueh-teal:#005F69;--ueh-teal-700:#004A52;--ueh-teal-50:#E5F0F1;--ueh-orange:#F26F33;--ueh-orange-700:#C4531F;--ueh-orange-50:#FEEDE5;
+:root{--shadow-pop:0 8px 24px rgba(0,40,45,.14);--ueh-teal:#005F69;--ueh-teal-700:#004A52;--ueh-teal-50:#E5F0F1;--ueh-orange:#F26F33;--ueh-orange-700:#C4531F;--ueh-orange-50:#FEEDE5;
 --bg:#FFFFFF;--bg-subtle:#F2F3F4;--surface:#FFFFFF;--border:#E2E8F0;--border-strong:#CBD5DA;--ink:#1E293B;--muted:#64748B;
 --ok-bg:#E6F2E3;--ok-ink:#2E6B30;--warn-bg:#FBF3DF;--warn-ink:#8A6100;--err-bg:#FDECEA;--err-ink:#B3261E;--info-bg:#E5F0F1;--info-ink:#005F69;
 --font:"Be Vietnam Pro",system-ui,"Segoe UI",Arial,sans-serif;--radius-sm:4px;--radius-md:6px;--radius-lg:10px;
@@ -73,38 +73,43 @@ a{color:var(--ueh-teal)}
 .u-auth form{background:#fff;border-radius:var(--radius-md);padding:20px;width:340px;max-width:100%;display:flex;flex-direction:column;gap:12px}
 .u-auth h3{margin:0;font-size:17px;color:var(--ueh-teal)}
 .u-footer{background:var(--ueh-teal-700);color:#DCE9EA;padding:12px 24px;font-size:12.5px;flex:none}
-/* Bố cục trang mã hóa: trái = bối cảnh, bình luận, mã hóa, điều hướng; phải = tiến độ, hướng dẫn */
-.wrap{flex:1;width:100%;max-width:1280px;margin:0 auto;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;align-items:start}
+/* Bố cục: thanh tiến độ/điều hướng ở trên; trái = bối cảnh + bình luận; phải = mã hóa; hướng dẫn = ngăn kéo bật/tắt */
+.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--border);box-shadow:var(--shadow-1)}
+.barin{max-width:1280px;margin:0 auto;padding:8px 24px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cnum{font-size:16px;font-weight:700;margin-right:4px}
+.bar .sp{flex:1}
+.prog{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);white-space:nowrap}
+.prog .u-progress{width:140px}
+.jump{display:flex;gap:4px;align-items:center}
+.jump .u-input{width:72px;height:36px}
+.wrap{flex:1;width:100%;max-width:1280px;margin:0 auto;padding:20px 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
 .col{display:flex;flex-direction:column;gap:16px;min-width:0}
-aside.col{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}
-aside.col>*{flex:none}
 .panel{background:#fff;border:1px solid #DFE7E8;border-radius:var(--radius-lg);overflow:hidden}
 .panel .bd{padding:14px 16px}
-.ctxline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+.ctxline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:4px}
 .ctxline b{font-size:15px;margin-right:4px}
-.about{font-size:13.5px;margin:0}
-.vid{margin-top:10px;padding-top:10px;border-top:1px solid #EEF2F3}
+.about{font-size:13.5px;margin:0;color:#334155}
+.vid{margin-top:8px;font-size:13.5px}
 .vid a{font-weight:600;text-decoration:none}.vid a:hover{text-decoration:underline}
-.text{font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 0}
-details summary{cursor:pointer;color:var(--ueh-teal);font-size:13.5px;margin-top:10px}
-.lab{border:0;margin:0;padding:12px 0;border-top:1px solid #EEF2F3}
+.text{font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.tnote{margin:10px 0 0;display:flex;gap:12px;flex-wrap:wrap;align-items:baseline}
+details summary{cursor:pointer;color:var(--ueh-teal);font-size:13px}
+.coding{position:sticky;top:72px}
+.lab{border:0;margin:0;padding:10px 0;border-top:1px solid #EEF2F3}
 .lab:first-child{border-top:0;padding-top:0}
-.lab legend{font-weight:600;font-size:14px;padding:0;float:left;width:100%}
-.opts{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px;clear:both}
+.lab:last-child{padding-bottom:0}
+.lab legend{font-weight:600;font-size:13.5px;padding:0;float:left;width:100%}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;clear:both}
 .opts .u-btn[aria-pressed=true]{background:var(--ueh-teal-50);border-color:var(--ueh-teal);color:var(--ueh-teal);font-weight:600}
 .opts .u-btn[aria-pressed=true]::before{content:"✓"}
-.navbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff;border:1px solid #DFE7E8;border-radius:var(--radius-lg);padding:12px 14px}
-.navbar .sp{flex:1}
-.jump{display:flex;gap:6px;align-items:center;font-size:13px}
-.jump .u-input{width:84px;height:36px}
-.big{font-size:28px;font-weight:700;color:var(--ueh-teal);line-height:1.2;margin-bottom:8px}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:#fff;box-shadow:var(--shadow-pop);z-index:20;overflow:auto}
+.drawer .bd{padding:14px 16px}
 .rules{margin:0;padding-left:20px;font-size:13.5px}.rules li{margin:4px 0}
 .defs details{border-top:1px solid #EEF2F3;padding:6px 0}
-.defs summary{margin:0;font-weight:600;color:var(--ink)}
+.defs summary{font-weight:600;color:var(--ink);font-size:13.5px}
 .defs p{margin:4px 0 2px;font-size:13.5px}
-@media(max-width:1023px){.wrap{grid-template-columns:1fr;padding:16px}aside.col{position:static;max-height:none}}
-@media(max-width:599px){.u-header nav,.u-header .who{display:none}.u-auth .brand{display:none}.navbar .sp{display:none}}
+@media(max-width:1023px){.wrap{grid-template-columns:1fr;padding:16px}.coding{position:static}.barin{padding:8px 16px}}
+@media(max-width:599px){.u-header nav,.u-header .who{display:none}.u-auth .brand{display:none}.bar .sp{display:none}.prog .u-progress{width:80px}.bar{position:static}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <header class="u-header">
@@ -130,56 +135,40 @@ details summary{cursor:pointer;color:var(--ueh-teal);font-size:13.5px;margin-top
  </form>
 </main>
 
-<div id="app" class="wrap" hidden>
- <h1 class="sr" data-i="nav"></h1>
+<div id="app" hidden style="display:contents">
+<h1 class="sr" data-i="nav"></h1>
+<nav class="bar" data-i-aria="navAria2"><div class="barin">
+ <span class="cnum" id="cTitle"></span><span class="u-badge" id="cState"></span>
+ <button class="u-btn" type="button" id="prev" data-i="prev"></button>
+ <button class="u-btn primary" type="button" id="next" data-i="next"></button>
+ <button class="u-btn ghost" type="button" id="todo" data-i="todoBtn"></button>
+ <form class="jump" id="jumpForm"><label for="jumpTo" class="sr" data-i="jump"></label><input class="u-input" id="jumpTo" type="number" min="1" inputmode="numeric"><button class="u-btn" data-i="go"></button></form>
+ <span class="sp"></span>
+ <div class="prog"><div class="u-progress" role="progressbar" id="pBar" aria-valuemin="0"><i id="pFill"></i></div><span id="pBig"></span></div>
+ <button class="u-btn" type="button" id="export" data-i="export"></button>
+ <button class="u-btn" type="button" id="guideBtn" aria-expanded="false" aria-controls="guide" data-i="guide"></button>
+</div></nav>
+<div class="wrap">
  <div class="col">
-  <div class="panel">
-   <div class="u-sec"><h2 id="cTitle"></h2><span class="sp"></span><span class="u-badge" id="cState"></span></div>
-   <div class="bd">
-    <div class="ctxline"><b id="dName"></b><span class="u-badge neutral" id="dCountry"></span><span class="u-badge info" id="dType"></span></div>
-    <p class="about" id="dAbout"></p>
-    <div class="vid"><span class="meta" data-i="video"></span><br><a id="vLink" target="_blank" rel="noopener noreferrer"></a> <span class="meta" id="vMeta"></span></div>
-    <p class="help" style="margin-top:8px" data-i="ctxNote"></p>
-   </div>
-  </div>
-  <article class="u-card">
-   <div class="hd"><h3 data-i="comment"></h3><span style="flex:1"></span><span class="meta" id="tNote"></span></div>
-   <div class="bd"><p class="text" id="tMain"></p>
-    <details id="origBox"><summary data-i="showOrig"></summary><p class="text" id="tOrig"></p></details></div>
-  </article>
-  <section class="u-card" aria-labelledby="codeH">
-   <div class="hd"><h3 id="codeH" data-i="code"></h3></div>
-   <div class="bd" id="labels"></div>
-  </section>
-  <nav class="navbar" data-i-aria="navAria2">
-   <button class="u-btn" type="button" id="prev" data-i="prev"></button>
-   <button class="u-btn primary" type="button" id="next" data-i="next"></button>
-   <button class="u-btn ghost" type="button" id="todo" data-i="todoBtn"></button>
-   <span class="sp"></span>
-   <form class="jump" id="jumpForm"><label for="jumpTo" data-i="jump"></label><input class="u-input" id="jumpTo" type="number" min="1" inputmode="numeric"><button class="u-btn" data-i="go"></button></form>
-  </nav>
+  <section class="panel"><div class="bd">
+   <div class="ctxline"><b id="dName"></b><span class="u-badge neutral" id="dCountry"></span><span class="u-badge info" id="dType"></span></div>
+   <p class="about" id="dAbout"></p>
+   <div class="vid">▶ <a id="vLink" target="_blank" rel="noopener noreferrer"></a> <span class="meta" id="vMeta"></span></div>
+  </div></section>
+  <article class="panel"><div class="bd">
+   <p class="text" id="tMain"></p>
+   <div class="tnote"><span class="meta" id="tNote"></span><details id="origBox"><summary data-i="showOrig"></summary><p class="text" id="tOrig"></p></details></div>
+  </div></article>
  </div>
- <aside class="col">
-  <section class="panel" aria-labelledby="pH">
-   <div class="u-sec"><h2 id="pH" data-i="progress"></h2></div>
-   <div class="bd">
-    <div class="big" id="pBig"></div>
-    <div class="u-progress" role="progressbar" id="pBar" aria-valuemin="0"><i id="pFill"></i></div>
-    <div class="row"><span class="u-badge ok" id="pDone"></span><span class="u-badge warn" id="pTodo"></span></div>
-    <button class="u-btn" type="button" id="export" data-i="export"></button>
-    <p class="help" style="margin-top:8px" data-i="autosave"></p>
-   </div>
-  </section>
-  <section class="panel" aria-labelledby="gH">
-   <div class="u-sec"><h2 id="gH" data-i="guide"></h2></div>
-   <div class="bd"><ol class="rules" id="rules"></ol>
-    <h3 style="font-size:15px;margin:14px 0 4px" data-i="defs"></h3><div class="defs" id="defs"></div>
-    <p class="help" style="margin-top:10px" data-i="keys"></p>
-    <p style="margin:10px 0 0"><a href="guide.html" target="_blank" rel="noopener" data-i="fullGuide"></a></p></div>
-  </section>
- </aside>
+ <section class="col coding panel" aria-label="Mã hóa"><div class="bd" id="labels"></div></section>
 </div>
-<footer class="u-footer" data-i="footer"></footer>
+<aside class="drawer" id="guide" hidden aria-labelledby="gH">
+ <div class="u-sec"><h2 id="gH" data-i="guide"></h2><span class="sp"></span><button class="u-btn sm" type="button" id="guideClose" data-i="close"></button></div>
+ <div class="bd"><ol class="rules" id="rules"></ol>
+  <h3 style="font-size:15px;margin:14px 0 4px" data-i="defs"></h3><div class="defs" id="defs"></div>
+  <p style="margin:12px 0 0"><a href="guide.html" target="_blank" rel="noopener" data-i="fullGuide"></a></p></div>
+</aside>
+</div>
 
 <script>
 "use strict";
@@ -191,24 +180,23 @@ const T={vi:{
  loading:"Đang tải dữ liệu...",loaded:(v,n)=>`Bộ dữ liệu ${v} · ${n} bình luận`,pickFile:"Không tải được dữ liệu tự động. Chọn file data.json:",
  badFile:"File không đúng định dạng data.json",noCrypto:"Trình duyệt không giải mã được",noCryptoHelp:"Mở trang qua https bằng Chrome, Edge, Firefox hoặc Safari bản mới.",
  logout:"Đăng xuất",comment:"Bình luận",of:(i,n)=>`Bình luận ${i}/${n}`,done:"Đã xong",todo:"Chưa xong",
- video:"Video chứa bình luận",ctxNote:"Bối cảnh chỉ giúp hiểu bình luận. Mã hóa theo nội dung chữ của bình luận, không theo video.",
- country:{VN:"Việt Nam",PH:"Philippines",ES:"Tây Ban Nha"},type:{heritage:"Di sản",nature:"Thiên nhiên",coastal:"Biển đảo",urban:"Đô thị"},
+  country:{VN:"Việt Nam",PH:"Philippines",ES:"Tây Ban Nha"},type:{heritage:"Di sản",nature:"Thiên nhiên",coastal:"Biển đảo",urban:"Đô thị"},
  lang:{vi:"tiếng Việt","es/en":"tiếng Tây Ban Nha / Anh",en:"tiếng Anh",tl:"tiếng Philippines (Tagalog, Cebuano, Ilocano)"},
  orig:l=>`Bản gốc, ${l}`,machine:l=>`Bản dịch máy từ ${l}`,showOrig:"Xem bản gốc",code:"Mã hóa",
- prev:"← Trước",next:"Tiếp →",todoBtn:"Đến bình luận chưa xong",jump:"Đến số",go:"Đi",
- progress:"Tiến độ",nDone:n=>`${n} đã xong`,nTodo:n=>`${n} chưa xong`,export:"Tải kết quả (CSV)",
+ prev:"← Trước",next:"Tiếp →",todoBtn:"Câu chưa xong",jump:"Đến số",go:"Đi",close:"Đóng",nDoneOf:(a,b)=>`${a}/${b} đã xong`,
+ progress:"Tiến độ",nDone:n=>`${n} đã xong`,nTodo:n=>`${n} chưa xong`,export:"Tải kết quả",
  exportConfirm:m=>`Còn ${m} bình luận chưa xong. Vẫn tải kết quả?`,
- autosave:"Tiến độ tự lưu trong trình duyệt này. Dùng cùng máy, cùng trình duyệt để làm tiếp; không xóa lịch sử duyệt web trước khi tải kết quả.",
  guide:"Hướng dẫn",defs:"Định nghĩa nhãn",keys:"Phím tắt: ← → chuyển bình luận.",
  rules:["Làm độc lập: không trao đổi với người mã hóa kia, không dùng AI hay công cụ dịch khác.",
   "Đọc bối cảnh, rồi đọc bình luận. Mã hóa theo nội dung chữ, không đoán ý ngoài câu chữ.",
   "Chọn nhãn Liên quan trước. Chọn Không thì 8 nhãn còn lại tự đặt là na.",
   "Mỗi nhãn chọn đúng một giá trị. Phân vân giữa hai giá trị: chọn giá trị cụ thể hơn và ghi vào sổ ghi chú.",
   "Giữ một ngôn ngữ (VI hoặc EN) suốt quá trình mã hóa. Ngôn ngữ bạn đọc được ghi kèm kết quả.",
+  "Bối cảnh (điểm đến, video) chỉ giúp hiểu bình luận; không dùng để suy ra nhãn.",
+  "Tiến độ tự lưu trong trình duyệt này: làm tiếp trên cùng máy, cùng trình duyệt. Phím ← → chuyển bình luận.",
   "Bản tiếng Việt: [lược dịch] là bài dài đã tóm ý, [không rõ nghĩa] là câu tối nghĩa ngay trong bản gốc, nội dung trong [ngoặc vuông] là chú thích của người dịch.",
   "@user, [email], [phone], [url] là thông tin cá nhân đã xóa; không tìm cách khôi phục.",
-  "Xong thì bấm Tải kết quả (CSV) và gửi file cho chủ nhiệm đề tài."],
- footer:"Dữ liệu là bình luận YouTube công khai đã khử định danh, chỉ dùng cho nghiên cứu. Không chia sẻ mật khẩu và đường dẫn trang này."
+  "Xong thì bấm Tải kết quả và gửi file CSV cho chủ nhiệm đề tài."]
 },en:{
  nav:"Comment coding",navGuide:"Guide",fullGuide:"Open the full coding guide (new tab)",navAria:"Main navigation",navAria2:"Move between comments",sys:"Comment coding",sysSub:"Pilot · Trade-offs between tourism development and conservation",
  loginTitle:"Coder sign-in",roleLabel:"You are",coder1:"Coder 1",coder2:"Coder 2",pwLabel:"Password",
@@ -217,23 +205,22 @@ const T={vi:{
  loading:"Loading data...",loaded:(v,n)=>`Dataset ${v} · ${n} comments`,pickFile:"Could not load the data automatically. Choose the data.json file:",
  badFile:"This file is not a valid data.json",noCrypto:"This browser cannot decrypt the data",noCryptoHelp:"Open the page over https in a recent Chrome, Edge, Firefox or Safari.",
  logout:"Sign out",comment:"Comment",of:(i,n)=>`Comment ${i}/${n}`,done:"Done",todo:"Not done",
- video:"Video containing the comment",ctxNote:"Context only helps you understand the comment. Code what the comment says, not the video.",
- country:{VN:"Viet Nam",PH:"Philippines",ES:"Spain"},type:{heritage:"Heritage",nature:"Nature",coastal:"Coastal",urban:"Urban"},
+  country:{VN:"Viet Nam",PH:"Philippines",ES:"Spain"},type:{heritage:"Heritage",nature:"Nature",coastal:"Coastal",urban:"Urban"},
  lang:{vi:"Vietnamese","es/en":"Spanish / English",en:"English",tl:"Philippine languages (Tagalog, Cebuano, Ilocano)"},
  orig:l=>`Original, ${l}`,machine:l=>`Machine translation (Google) from ${l}`,showOrig:"Show original",code:"Coding",
- prev:"← Previous",next:"Next →",todoBtn:"Go to next unfinished",jump:"Go to no.",go:"Go",
- progress:"Progress",nDone:n=>`${n} done`,nTodo:n=>`${n} not done`,export:"Download results (CSV)",
+ prev:"← Previous",next:"Next →",todoBtn:"Next unfinished",jump:"Go to no.",go:"Go",close:"Close",nDoneOf:(a,b)=>`${a}/${b} done`,
+ progress:"Progress",nDone:n=>`${n} done`,nTodo:n=>`${n} not done`,export:"Download results",
  exportConfirm:m=>`${m} comments are not done yet. Download results anyway?`,
- autosave:"Progress is saved automatically in this browser. Use the same computer and browser to continue; do not clear browsing data before downloading your results.",
  guide:"Guide",defs:"Label definitions",keys:"Shortcuts: ← → move between comments.",
  rules:["Work independently: do not discuss with the other coder, and do not use AI or other translation tools.",
   "Read the context, then the comment. Code what the text says; do not guess beyond the words.",
   "Answer Relevant first. If No, the other 8 labels are set to na automatically.",
   "Pick exactly one value per label. If torn between two, pick the more specific one and note it in your log.",
   "Keep one language (VI or EN) for the whole coding task. The language you read in is saved with your results.",
+  "Context (destination, video) only helps you understand the comment; do not use it to infer labels.",
+  "Progress is saved in this browser: continue on the same computer and browser. Keys ← → move between comments.",
   "@user, [email], [phone], [url] mark removed personal data; do not try to recover it.",
-  "When finished, select Download results (CSV) and send the file to the principal investigator."],
- footer:"Data are de-identified public YouTube comments, for research use only. Do not share the password or this page's link."
+  "When finished, select Download results and send the CSV file to the principal investigator."]
 }};
 const OPT={yes:["Có","Yes"],no:["Không","No"],economy:["Kinh tế","Economy"],environment:["Môi trường","Environment"],heritage:["Di sản – văn hóa","Heritage & culture"],
  livelihood:["Sinh kế – đời sống","Livelihood"],infrastructure:["Hạ tầng","Infrastructure"],governance:["Quản lý – chính sách","Governance & policy"],
@@ -316,7 +303,7 @@ $("loginForm").onsubmit=async e=>{
  $("login").hidden=true;$("app").hidden=false;$("who").hidden=false;$("logout").hidden=false;
  $("jumpTo").max=D.rows.length;applyLang();nextTodo();
 };
-$("logout").onclick=()=>{D=null;role=null;ans={};$("app").hidden=true;$("who").hidden=true;$("logout").hidden=true;$("login").hidden=false;$("pw").focus();};
+$("logout").onclick=()=>{$("guide").hidden=true;D=null;role=null;ans={};$("app").hidden=true;$("who").hidden=true;$("logout").hidden=true;$("login").hidden=false;$("pw").focus();};
 
 /* ---- Mã hóa ---- */
 const key=()=>"coding_pilot_"+ENC.version+"_"+role;
@@ -338,16 +325,15 @@ function render(){
  $("origBox").hidden=isOrig;$("origBox").open=false;$("tOrig").textContent=r.text;
  const off=a.relevant==="no";
  $("labels").replaceChildren(...LABELS.map(([f,name,opts,tip],k)=>{
-  const fs=document.createElement("fieldset"),lg=document.createElement("legend"),g=document.createElement("div"),h=document.createElement("p");
-  fs.className="lab";lg.textContent=name[LI()];g.className="opts";h.className="help";h.textContent=tip[LI()];
+  const fs=document.createElement("fieldset"),lg=document.createElement("legend"),g=document.createElement("div");
+  fs.className="lab";lg.textContent=name[LI()];fs.title=tip[LI()];g.className="opts";
   opts.forEach(o=>{const b=document.createElement("button");b.type="button";b.className="u-btn sm";b.textContent=OPT[o][LI()];b.dataset.v=o;
    b.setAttribute("aria-pressed",a[f]===o);b.disabled=k>0&&off;b.onclick=()=>pick(f,o);g.appendChild(b);});
-  fs.dataset.f=f;fs.append(lg,g,h);return fs;}));
+  fs.dataset.f=f;fs.append(lg,g);return fs;}));
  const nd=D.rows.filter(d=>complete(ans[d.comment_id])).length;
- $("pBig").textContent=nd+" / "+n;$("pFill").style.width=(100*nd/n)+"%";
+ $("pBig").textContent=t("nDoneOf")(nd,n);$("pFill").style.width=(100*nd/n)+"%";
  $("pBar").setAttribute("aria-valuemax",n);$("pBar").setAttribute("aria-valuenow",nd);$("pBar").setAttribute("aria-label",t("progress"));
- $("pDone").textContent=t("nDone")(nd);$("pTodo").textContent=t("nTodo")(n-nd);
- $("prev").disabled=i===0;$("next").disabled=i===n-1;$("jumpTo").placeholder=String(i+1);
+  $("prev").disabled=i===0;$("next").disabled=i===n-1;$("jumpTo").placeholder=String(i+1);
 }
 function go(d){i=Math.min(D.rows.length-1,Math.max(0,i+d));render();window.scrollTo(0,0);}
 function nextTodo(){for(let k=1;k<=D.rows.length;k++){const j=(i+k)%D.rows.length;if(!complete(ans[D.rows[j].comment_id])){i=j;break;}}render();window.scrollTo(0,0);}
@@ -361,6 +347,8 @@ function exportCsv(){
  const u=document.createElement("a");u.href=URL.createObjectURL(new Blob(["﻿"+lines.join("\n")],{type:"text/csv"}));
  u.download=`ket_qua_${role}_${ENC.version}.csv`;document.body.appendChild(u);u.click();u.remove();}
 $("export").onclick=exportCsv;
-document.addEventListener("keydown",e=>{if(!D||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1);});
+function toggleGuide(open){$("guide").hidden=!open;$("guideBtn").setAttribute("aria-expanded",open);(open?$("guideClose"):$("guideBtn")).focus();}
+$("guideBtn").onclick=()=>toggleGuide($("guide").hidden);$("guideClose").onclick=()=>toggleGuide(false);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("guide").hidden)toggleGuide(false);if(!D||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1);});
 applyLang();
 </script></body></html>
