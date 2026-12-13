@@ -135,7 +135,7 @@ details summary{cursor:pointer;color:var(--ueh-teal);font-size:13px}
  <div class="brand"><span class="mark" aria-hidden="true">UEH</span><i></i><div class="sys"><b data-i="sys"></b><span data-i="sysSub"></span></div></div>
  <form id="loginForm" novalidate>
   <h3 data-i="loginTitle"></h3>
-  <div class="u-field"><label for="cno" data-i="noLabel"></label><input class="u-input" id="cno" type="number" min="1" step="1" inputmode="numeric" style="width:120px"><p class="help" id="noHelp"></p></div>
+  <div class="u-field"><label for="cno" data-i="turnLabel"></label><input class="u-input" id="cno" type="number" min="1" step="1" inputmode="numeric" style="width:120px"><p class="help" id="noHelp"></p></div>
   <div class="u-field"><label for="cname" data-i="nameLabel"></label><input class="u-input" id="cname" autocomplete="name"></div>
   <div class="u-field"><label for="cemail" data-i="emailLabel"></label><input class="u-input" id="cemail" type="email" autocomplete="email" inputmode="email"><p class="help" data-i="emailHelp"></p></div>
   <div class="u-alert err" id="loginErr" role="alert" hidden><div><b id="errTitle"></b><span id="errHelp"></span></div></div>
@@ -183,21 +183,21 @@ details summary{cursor:pointer;color:var(--ueh-teal);font-size:13px}
 "use strict";
 const T={vi:{
  nav:"Mã hóa bình luận",navGuide:"Hướng dẫn",fullGuide:"Xem hướng dẫn mã hóa đầy đủ (mở tab mới)",navAria:"Điều hướng chính",navAria2:"Chuyển bình luận",sys:"Mã hóa bình luận",sysSub:"Pilot · Đánh đổi giữa phát triển du lịch và bảo tồn",
- loginTitle:"Thông tin người mã hóa",nameLabel:"Họ và tên",emailLabel:"Email",noLabel:"Số thứ tự người mã hóa",noHelp:(k,a,b,m)=>`Do chủ nhiệm đề tài cấp. Mỗi người ${m} câu nối tiếp nhau: người 1 làm câu 1–${m}, người 2 làm câu ${m+1}–${2*m}…, hết danh sách thì quay lại đầu.`+(k?` Số ${k}: câu ${a}–${b}.`:""),
- emailHelp:"Lần sau nhập đúng số thứ tự và email này để làm tiếp.",
- login:"Bắt đầu",badInfo:"Thông tin chưa hợp lệ",badInfoHelp:"Nhập số thứ tự (từ 1), họ tên và một email đúng định dạng.",
- loading:"Đang tải dữ liệu...",loaded:(v,n,m)=>`Bộ dữ liệu ${v} · mỗi người mã hóa ${m} trong ${n} bình luận`,pickFile:"Không tải được dữ liệu tự động. Chọn file data.json:",
+ loginTitle:"Thông tin người mã hóa",nameLabel:"Họ và tên",emailLabel:"Email",turnLabel:"Lượt số",noHelp:(S,P,k,r,a,b)=>`Mỗi lượt ${S} bình luận. Vòng 1: lượt 1–${P} (phủ hết mẫu). Vòng 2: lượt ${P+1}–${2*P}, làm lại cùng bình luận nhưng do người khác. Một người làm được nhiều lượt, nhưng không nhận lượt k và k+${P}.`+(k?` Lượt ${k} (vòng ${r}): bình luận ${a}–${b}.`:""),
+ emailHelp:"Dùng cùng một email cho mọi lượt bạn làm.",
+ login:"Bắt đầu",badInfo:"Thông tin chưa hợp lệ",badInfoHelp:"Nhập lượt số (từ 1), họ tên và một email đúng định dạng.",dupTurn:"Bạn đã mã hóa các bình luận này",dupTurnHelp:"Lượt này trùng bình luận với lượt bạn đã làm ở vòng khác. Hãy nhận lượt khác.",
+ loading:"Đang tải dữ liệu...",loaded:(v,n)=>`Bộ dữ liệu ${v} · ${n} bình luận`,pickFile:"Không tải được dữ liệu tự động. Chọn file data.json:",
  badFile:"File không đúng định dạng data.json",local:"Bạn đang mở file trên máy",localHelp:"Hãy mở trang bằng đường link https://tieniudau.github.io/coding-pilot/ do chủ nhiệm đề tài gửi.",
  loadFail:"Không tải được dữ liệu",loadFailHelp:"Tải lại trang bằng Cmd/Ctrl + Shift + R. Nếu vẫn lỗi, chụp màn hình thông báo này gửi chủ nhiệm đề tài.",
- logout:"Đổi người",of:(i,n)=>`Bình luận ${i}/${n}`,done:"Đã xong",todo:"Chưa xong",
+ logout:"Nhận lượt khác",of:(i,n)=>`Bình luận ${i}/${n}`,done:"Đã xong",todo:"Chưa xong",
  country:{VN:"Việt Nam",PH:"Philippines",ES:"Tây Ban Nha"},type:{heritage:"Di sản",nature:"Thiên nhiên",coastal:"Biển đảo",urban:"Đô thị"},
  lang:{vi:"tiếng Việt","es/en":"tiếng Tây Ban Nha / Anh",en:"tiếng Anh",tl:"tiếng Philippines (Tagalog, Cebuano, Ilocano)"},
  orig:l=>`Bản gốc, ${l}`,machine:l=>`Bản dịch máy từ ${l}`,showOrig:"Xem bản gốc",
  prev:"← Trước",next:"Tiếp →",todoBtn:"Câu chưa xong",jump:"Đến số",go:"Đi",close:"Đóng",nDoneOf:(a,b)=>`${a}/${b} đã xong`,
- qOf:(k,n)=>`Câu hỏi ${k}/${n}`,backQ:"← Câu hỏi trước",allDone:"Đã mã hóa xong bình luận này",nextComment:"Bình luận tiếp →",editHint:"Bấm vào ô phía trên để sửa câu trả lời.",
+ qOf:(k,n)=>`Câu hỏi ${k}/${n}`,backQ:"← Câu hỏi trước",allDone:"Đã mã hóa xong bình luận này",turnDone:"Bạn đã xong lượt này",turnDoneHelp:"Bấm Tải kết quả, gửi file cho chủ nhiệm đề tài, rồi bấm Nhận lượt khác nếu muốn làm tiếp.",nextComment:"Bình luận tiếp →",editHint:"Bấm vào ô phía trên để sửa câu trả lời.",
  keysHint:"Phím 1–6 chọn đáp án · ← → chuyển bình luận",
  export:"Tải kết quả",exportConfirm:m=>`Còn ${m} bình luận chưa xong. Vẫn tải kết quả?`,guide:"Hướng dẫn",
- rules:["Nhập đúng số thứ tự được cấp: số thứ tự quyết định bạn làm những bình luận nào.","Làm độc lập: không trao đổi với người mã hóa khác, không dùng AI hay công cụ dịch khác.",
+ rules:["Mỗi lượt 10 bình luận. Làm xong lượt: bấm Tải kết quả, gửi file, rồi bấm Nhận lượt khác nếu muốn làm tiếp.","Làm độc lập: không trao đổi với người mã hóa khác, không dùng AI hay công cụ dịch khác.",
   "Mã hóa theo nội dung chữ của bình luận, không đoán ý ngoài câu chữ. Bối cảnh (điểm đến, video) chỉ giúp hiểu bình luận.",
   "Trả lời lần lượt từng câu hỏi; hướng dẫn ngắn nằm ngay dưới câu hỏi. Chọn Không ở câu Liên quan thì bình luận xong luôn.",
   "Phân vân giữa hai đáp án: chọn đáp án cụ thể hơn và ghi số bình luận vào sổ ghi chú.",
@@ -208,21 +208,21 @@ const T={vi:{
   "Xong thì bấm Tải kết quả và gửi file CSV cho chủ nhiệm đề tài."]
 },en:{
  nav:"Comment coding",navGuide:"Guide",fullGuide:"Open the full coding guide (new tab)",navAria:"Main navigation",navAria2:"Move between comments",sys:"Comment coding",sysSub:"Pilot · Trade-offs between tourism development and conservation",
- loginTitle:"Coder information",nameLabel:"Full name",emailLabel:"Email",noLabel:"Coder number",noHelp:(k,a,b,m)=>`Given by the principal investigator. Each coder takes ${m} consecutive comments: coder 1 takes 1–${m}, coder 2 takes ${m+1}–${2*m}…, wrapping back to the start at the end of the list.`+(k?` Number ${k}: comments ${a}–${b}.`:""),
- emailHelp:"Use the same number and email next time to continue.",
- login:"Start",badInfo:"Information is not valid",badInfoHelp:"Enter your number (from 1), full name and a valid email address.",
- loading:"Loading data...",loaded:(v,n,m)=>`Dataset ${v} · each coder codes ${m} of ${n} comments`,pickFile:"Could not load the data automatically. Choose the data.json file:",
+ loginTitle:"Coder information",nameLabel:"Full name",emailLabel:"Email",turnLabel:"Turn number",noHelp:(S,P,k,r,a,b)=>`Each turn has ${S} comments. Round 1: turns 1–${P} (covers the whole sample). Round 2: turns ${P+1}–${2*P}, the same comments coded by someone else. You may take several turns, but not both turn k and k+${P}.`+(k?` Turn ${k} (round ${r}): comments ${a}–${b}.`:""),
+ emailHelp:"Use the same email for every turn you take.",
+ login:"Start",badInfo:"Information is not valid",badInfoHelp:"Enter a turn number (from 1), your full name and a valid email address.",dupTurn:"You have already coded these comments",dupTurnHelp:"This turn has the same comments as a turn you did in another round. Please take another turn.",
+ loading:"Loading data...",loaded:(v,n)=>`Dataset ${v} · ${n} comments`,pickFile:"Could not load the data automatically. Choose the data.json file:",
  badFile:"This file is not a valid data.json",local:"You opened the file on your computer",localHelp:"Open the page through the link https://tieniudau.github.io/coding-pilot/ sent by the principal investigator.",
  loadFail:"Could not load the data",loadFailHelp:"Reload the page with Cmd/Ctrl + Shift + R. If it still fails, send a screenshot of this message to the principal investigator.",
- logout:"Switch coder",of:(i,n)=>`Comment ${i}/${n}`,done:"Done",todo:"Not done",
+ logout:"Take another turn",of:(i,n)=>`Comment ${i}/${n}`,done:"Done",todo:"Not done",
  country:{VN:"Viet Nam",PH:"Philippines",ES:"Spain"},type:{heritage:"Heritage",nature:"Nature",coastal:"Coastal",urban:"Urban"},
  lang:{vi:"Vietnamese","es/en":"Spanish / English",en:"English",tl:"Philippine languages (Tagalog, Cebuano, Ilocano)"},
  orig:l=>`Original, ${l}`,machine:l=>`Machine translation (Google) from ${l}`,showOrig:"Show original",
  prev:"← Previous",next:"Next →",todoBtn:"Next unfinished",jump:"Go to no.",go:"Go",close:"Close",nDoneOf:(a,b)=>`${a}/${b} done`,
- qOf:(k,n)=>`Question ${k}/${n}`,backQ:"← Previous question",allDone:"This comment is fully coded",nextComment:"Next comment →",editHint:"Select a box above to change an answer.",
+ qOf:(k,n)=>`Question ${k}/${n}`,backQ:"← Previous question",allDone:"This comment is fully coded",turnDone:"You have finished this turn",turnDoneHelp:"Select Download results, send the file to the principal investigator, then Take another turn if you wish.",nextComment:"Next comment →",editHint:"Select a box above to change an answer.",
  keysHint:"Keys 1–6 choose an answer · ← → move between comments",
  export:"Download results",exportConfirm:m=>`${m} comments are not done yet. Download results anyway?`,guide:"Guide",
- rules:["Enter the number you were given: it decides which comments you code.","Work independently: do not discuss with other coders, and do not use AI or other translation tools.",
+ rules:["Each turn has 10 comments. When a turn is done: select Download results, send the file, then Take another turn if you wish.","Work independently: do not discuss with other coders, and do not use AI or other translation tools.",
   "Code what the comment says; do not guess beyond the words. Context (destination, video) only helps you understand the comment.",
   "Answer the questions one by one; a short guide sits under each question. If Relevant is No, the comment is done.",
   "If torn between two answers, choose the more specific one and note the comment number in your log.",
@@ -263,10 +263,12 @@ const t=k=>T[L][k],LI=()=>L==="vi"?0:1;
 
 /* ---- Giao nối tiếp theo vòng: người số k làm m câu bắt đầu từ vị trí (k-1)*m, hết danh sách thì quay lại đầu ---- */
 function fnv(s){let h=0x811c9dc5;for(const c of new TextEncoder().encode(s)){h^=c;h=Math.imul(h,0x01000193)>>>0;}return h;}
-function slice(rows,k,m){m=Math.min(m,rows.length);const s0=((k-1)*m)%rows.length;return Array.from({length:m},(_,j)=>rows[(s0+j)%rows.length]);}
-function range(k,m,n){m=Math.min(m,n);const a=((k-1)*m)%n+1,b=(a-1+m-1)%n+1;return [a,b];}
-function noHelp(){const k=parseInt($("cno").value,10),m=DATA?DATA.per_coder:90,n=DATA?DATA.rows.length:0;
- const [a,b]=k>=1&&n?range(k,m,n):[0,0];$("noHelp").textContent=t("noHelp")(k>=1&&n?k:0,a,b,Math.min(m,n||m));}
+/* ---- Lượt: mỗi vòng chia mẫu (đã xáo) thành P lượt liên tiếp, S câu/lượt, lượt cuối vòng nhận phần dư;
+   lượt k thuộc vòng ceil(k/P), làm đúng các câu của vị trí (k-1)%P → mỗi vòng phủ hết mẫu một lần ---- */
+function turnInfo(k){const n=DATA.rows.length,S=Math.min(DATA.turn_size,n),P=Math.max(1,Math.floor(n/S)),p=(k-1)%P,a=p*S,b=p===P-1?n:a+S;
+ return {S,P,p,a,b,round:Math.floor((k-1)/P)+1};}
+function noHelp(){if(!DATA)return;const k=parseInt($("cno").value,10),x=turnInfo(k>=1?k:1);
+ $("noHelp").textContent=t("noHelp")(x.S,x.P,k>=1?k:0,x.round,x.a+1,x.b);}
 
 /* ---- Ngôn ngữ giao diện ---- */
 function applyLang(){
@@ -275,10 +277,10 @@ function applyLang(){
  document.querySelectorAll("[data-i]").forEach(e=>{const v=t(e.dataset.i);if(typeof v==="string")e.textContent=v;});
  document.querySelectorAll("[data-i-aria]").forEach(e=>e.setAttribute("aria-label",t(e.dataset.iAria)));
  document.title=L==="vi"?"Mã hóa bình luận – Pilot du lịch – UEH":"Comment coding – Tourism pilot – UEH";
- $("dataStatus").textContent=DATA?t("loaded")(DATA.version,DATA.rows.length,Math.min(DATA.per_coder,DATA.rows.length)):($("manual").hidden?t("loading"):"");
+ $("dataStatus").textContent=DATA?t("loaded")(DATA.version,DATA.rows.length):($("manual").hidden?t("loading"):"");
  const k=$("loginErr").dataset.k;if(!$("loginErr").hidden&&k){$("errTitle").textContent=t(k);$("errHelp").textContent=" "+t(k+"Help");}
  $("rules").replaceChildren(...t("rules").map(s=>{const x=document.createElement("li");x.textContent=s;return x;}));
- noHelp();if(D){$("who").textContent=`#${me.no} · ${me.name}`;render();}
+ noHelp();if(D){$("who").textContent=(L==="vi"?"Lượt ":"Turn ")+me.turn+" · "+me.name;render();}
 }
 document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{L=b.dataset.lang;localStorage.setItem("coding_pilot_lang",L);applyLang();});
 
@@ -289,27 +291,31 @@ function ready(e){if(!e||!Array.isArray(e.rows)||!e.version)throw new Error("bad
 fetch("data.json?t="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(ready)
  .catch(err=>{$("manual").hidden=false;applyLang();showErr(location.protocol==="file:"?"local":"loadFail");$("errHelp").textContent+=" ("+(err&&err.message||err)+")";});
 $("file").onchange=e=>e.target.files[0].text().then(s=>ready(JSON.parse(s))).catch(()=>alert(t("badFile")));
-try{const m=JSON.parse(localStorage.getItem("coding_pilot_me")||"null");if(m){$("cname").value=m.name;$("cemail").value=m.email;if(m.no)$("cno").value=m.no;}}catch(_){}
+try{const m=JSON.parse(localStorage.getItem("coding_pilot_me")||"null");if(m){$("cname").value=m.name;$("cemail").value=m.email;}}catch(_){}
 $("cno").oninput=noHelp;
 $("loginForm").onsubmit=e=>{
  e.preventDefault();$("loginErr").hidden=true;
- const no=parseInt($("cno").value,10),name=$("cname").value.trim(),email=$("cemail").value.trim().toLowerCase();
- const bad=!(no>=1)?"cno":name.length<2?"cname":!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)?"cemail":"";
+ const turn=parseInt($("cno").value,10),name=$("cname").value.trim(),email=$("cemail").value.trim().toLowerCase();
+ const bad=!(turn>=1)?"cno":name.length<2?"cname":!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)?"cemail":"";
  if(bad){showErr("badInfo");$(bad).focus();return;}
  // mã = số thứ tự + băm email: hai người lỡ nhập trùng số vẫn không đè kết quả của nhau
- me={no,name,email,id:"coder_"+String(no).padStart(2,"0")+"_"+fnv(email).toString(16).padStart(8,"0").slice(0,4)};localStorage.setItem("coding_pilot_me",JSON.stringify({no,name,email}));
- D={...DATA,rows:slice(DATA.rows,no,DATA.per_coder)};ans=JSON.parse(localStorage.getItem(key())||"{}");i=D.rows.length-1;
+ const id="coder_"+fnv(email).toString(16).padStart(8,"0").slice(0,6),x=turnInfo(turn);
+ const prev=JSON.parse(localStorage.getItem("coding_pilot_"+DATA.version+"_"+id)||"{}"),rows=DATA.rows.slice(x.a,x.b);
+ // độc lập giữa hai vòng: không cho cùng người làm lại bình luận mình đã làm ở một lượt khác (chỉ kiểm được trên trình duyệt này)
+ if(rows.some(r=>prev[r.comment_id]&&prev[r.comment_id]._turn&&prev[r.comment_id]._turn!==turn)){showErr("dupTurn");$("cno").focus();return;}
+ $("cemail").value=email;me={turn,name,email,id};localStorage.setItem("coding_pilot_me",JSON.stringify({name,email}));
+ D={...DATA,rows};ans=prev;i=D.rows.length-1;
  $("login").hidden=true;$("app").hidden=false;$("who").hidden=false;$("logout").hidden=false;
  $("jumpTo").max=D.rows.length;applyLang();nextTodo();
 };
-$("logout").onclick=()=>{$("guide").hidden=true;D=null;me=null;ans={};$("app").hidden=true;$("who").hidden=true;$("logout").hidden=true;$("login").hidden=false;$("cno").focus();};
+$("logout").onclick=()=>{$("guide").hidden=true;D=null;me=null;ans={};$("app").hidden=true;$("who").hidden=true;$("logout").hidden=true;$("login").hidden=false;$("cno").value="";noHelp();$("cno").focus();};
 
 /* ---- Mã hóa: từng câu hỏi một ---- */
 const key=()=>"coding_pilot_"+DATA.version+"_"+me.id;
 function complete(a){return !!(a&&a.relevant&&(a.relevant==="no"||LABELS.every(l=>a[l[0]])));}
 function save(){localStorage.setItem(key(),JSON.stringify(ans));}
 function firstOpen(a){if(complete(a))return LABELS.length;const k=LABELS.findIndex(l=>!(a||{})[l[0]]);return k<0?LABELS.length:k;}
-function pick(f,v){const id=D.rows[i].comment_id,a=ans[id]=ans[id]||{};a[f]=v;a._lang=L;
+function pick(f,v){const id=D.rows[i].comment_id,a=ans[id]=ans[id]||{};a[f]=v;a._lang=L;a._turn=me.turn;
  if(f==="relevant"){if(v==="no")LABELS.slice(1).forEach(l=>a[l[0]]="na");else LABELS.slice(1).forEach(l=>{if(a[l[0]]==="na")delete a[l[0]];});}
  save();step=firstOpen(a);render();}
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
@@ -323,7 +329,8 @@ function renderCoding(a){
  const q=$("q");
  if(step>=LABELS.length){
   const box=el("div","u-alert ok");box.setAttribute("role","status");box.append(el("div",null,null));
-  box.firstChild.append(el("b",null,t("allDone")),el("span",null,t("editHint")));
+  const all=D.rows.every(d=>complete(ans[d.comment_id]));
+  box.firstChild.append(el("b",null,t(all?"turnDone":"allDone")),el("span",null,t(all?"turnDoneHelp":"editHint")));
   const nb=el("button","u-btn",t("nextComment"));nb.type="button";nb.onclick=()=>go(1);nb.disabled=i===D.rows.length-1;
   q.replaceChildren(box,nb);return;}
  const [f,,question,tip,opts,desc]=LABELS[step];
@@ -362,10 +369,10 @@ function exportCsv(){
  const nd=D.rows.filter(d=>complete(ans[d.comment_id])).length;
  if(nd<D.rows.length&&!confirm(t("exportConfirm")(D.rows.length-nd)))return;
  const q=s=>/[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s,id=me.id;
- const cols=["comment_id",...LABELS.map(l=>id+"_"+l[0]),id+"_read_in",id+"_no",id+"_name",id+"_email"];
- const lines=[cols.join(",")].concat(D.rows.map(d=>{const a=ans[d.comment_id]||{};return [d.comment_id,...LABELS.map(l=>a[l[0]]||""),a._lang||"",me.no,q(me.name),q(me.email)].join(",");}));
+ const cols=["comment_id",...LABELS.map(l=>id+"_"+l[0]),id+"_read_in",id+"_turn",id+"_name",id+"_email"];
+ const lines=[cols.join(",")].concat(D.rows.map(d=>{const a=ans[d.comment_id]||{};return [d.comment_id,...LABELS.map(l=>a[l[0]]||""),a._lang||"",me.turn,q(me.name),q(me.email)].join(",");}));
  const u=document.createElement("a");u.href=URL.createObjectURL(new Blob(["﻿"+lines.join("\n")],{type:"text/csv"}));
- u.download=`ket_qua_${id}_${DATA.version}.csv`;document.body.appendChild(u);u.click();u.remove();}
+ u.download=`ket_qua_luot${String(me.turn).padStart(2,"0")}_${id}_${DATA.version}.csv`;document.body.appendChild(u);u.click();u.remove();}
 $("export").onclick=exportCsv;
 function toggleGuide(open){$("guide").hidden=!open;$("guideBtn").setAttribute("aria-expanded",open);(open?$("guideClose"):$("guideBtn")).focus();}
 $("guideBtn").onclick=()=>toggleGuide($("guide").hidden);$("guideClose").onclick=()=>toggleGuide(false);
