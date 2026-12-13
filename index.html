@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Mã hóa bình luận – Pilot</title>
+<style>
+body{font-family:system-ui,Arial,sans-serif;max-width:860px;margin:0 auto;padding:16px;color:#1d1d1f;background:#fafafa;line-height:1.5}
+h1{font-size:20px;margin:0 0 8px}
+.bar{height:8px;background:#e3e3e3;border-radius:4px;overflow:hidden;margin:6px 0 14px}.bar>div{height:100%;background:#2f6fde}
+.card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:16px;margin-bottom:14px}
+.meta{font-size:13px;color:#555}.text{font-size:17px;white-space:pre-wrap;margin:8px 0}
+details{font-size:14px;color:#444}
+.row{margin:10px 0}.row>span{display:inline-block;width:120px;font-weight:600;vertical-align:top;padding-top:6px}
+.opts{display:inline-flex;flex-wrap:wrap;gap:6px;max-width:700px}
+button{font:inherit;font-size:14px;padding:6px 12px;border:1px solid #aaa;border-radius:6px;background:#fff;cursor:pointer}
+button:focus-visible{outline:3px solid #2f6fde;outline-offset:1px}
+button.on{background:#2f6fde;color:#fff;border-color:#2f6fde}
+button:disabled{opacity:.35;cursor:not-allowed}
+.nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.done{color:#1a7f37;font-weight:600}.todo{color:#b35900;font-weight:600}
+.hint{font-size:13px;color:#555}
+</style></head><body>
+<div id="start" class="card">
+<h1>Mã hóa bình luận – Pilot</h1>
+<p>Đọc kỹ <b>Huong_dan_ma_hoa.docx</b> trước khi bắt đầu. Làm <b>độc lập</b>, không trao đổi với người mã hóa kia.</p>
+<p id="loading">Đang tải dữ liệu…</p>
+<p id="manual" hidden>Không tải được data.json tự động. Chọn file: <input type="file" accept=".json" onchange="loadFile(this.files[0])"></p>
+<p id="roles" hidden>Bạn là: <button onclick="begin('coder1')">Người mã hóa 1</button> <button onclick="begin('coder2')">Người mã hóa 2</button></p>
+<p class="hint">Tiến độ tự lưu trong trình duyệt này. Dùng cùng máy và cùng trình duyệt để làm tiếp; đừng xóa lịch sử duyệt web khi chưa tải kết quả.</p>
+</div>
+<div id="app" hidden>
+<h1 id="title"></h1>
+<div class="hint" id="prog"></div><div class="bar"><div id="fill"></div></div>
+<div class="card">
+<div class="meta" id="meta"></div>
+<div class="text" id="vi"></div>
+<details id="origbox"><summary>Xem bản gốc</summary><div class="text" id="orig"></div></details>
+</div>
+<div class="card" id="labels"></div>
+<div class="nav">
+<button onclick="go(-1)">← Trước</button><button onclick="go(1)">Tiếp →</button>
+<button onclick="nextTodo()">Đến bình luận chưa xong</button>
+<span id="status"></span>
+<span style="flex:1"></span>
+<button onclick="exportCsv()">⬇ Tải kết quả (CSV)</button>
+</div>
+<p class="hint">Phím tắt: ← → để chuyển bình luận.</p>
+</div>
+<script>
+let DATA = [], VERSION = "";
+function ready(d){DATA=d.rows;VERSION=d.version;document.getElementById("loading").textContent=`Bộ dữ liệu ${VERSION}: ${DATA.length} bình luận.`;
+ document.getElementById("manual").hidden=true;document.getElementById("roles").hidden=false;}
+function loadFile(f){f.text().then(t=>ready(JSON.parse(t))).catch(()=>alert("File không đúng định dạng data.json"));}
+fetch("data.json").then(r=>{if(!r.ok)throw 0;return r.json();}).then(ready).catch(()=>{document.getElementById("loading").hidden=true;document.getElementById("manual").hidden=false;});
+const LABELS = [
+ ["relevant","Liên quan?",["yes","no"],"Bàn về phát triển du lịch, bảo tồn, quản lý điểm đến, hoặc tác động của du lịch? Chỉ khen, chào hỏi, quảng cáo, chuyện khác → no"],
+ ["topic","Chủ đề",["economy","environment","heritage","livelihood","infrastructure","governance"],"Chủ đề chính (chọn một)"],
+ ["stance","Thái độ",["support","oppose","conditional","ambivalent","descriptive"],"Thái độ với phát triển du lịch tại điểm đến"],
+ ["tradeoff","Đánh đổi?",["yes","no"],"yes chỉ khi nêu cả hai vế: lợi ích ở chiều này phải trả giá ở chiều khác"],
+ ["actor","Tác nhân",["government","business","tourists","residents","none"],"Ai gây ra / chịu trách nhiệm"],
+ ["beneficiary","Được lợi",["government","business","tourists","residents","economy","none"],"Ai được nêu là hưởng lợi"],
+ ["cost_bearer","Chịu thiệt",["residents","environment","heritage","tourists","none"],"Ai/cái gì được nêu là chịu thiệt"],
+ ["remedy","Giải pháp?",["yes","no"],"Có đề xuất giải pháp / hành động"],
+ ["sarcasm","Mỉa mai?",["yes","no"],"Nghĩa thật ngược nghĩa đen"]];
+let role=null, ans={}, i=0;
+const key=()=>"coding_pilot_"+VERSION+"_"+role;
+function begin(r){role=r;ans=JSON.parse(localStorage.getItem(key())||"{}");
+ document.getElementById("start").hidden=true;document.getElementById("app").hidden=false;
+ document.getElementById("title").textContent="Mã hóa bình luận – "+(r==="coder1"?"Người mã hóa 1":"Người mã hóa 2");nextTodo();}
+function complete(a){return a&&a.relevant&&(a.relevant==="no"||LABELS.every(l=>a[l[0]]));}
+function save(){localStorage.setItem(key(),JSON.stringify(ans));}
+function pick(f,v){const id=DATA[i].comment_id;const a=ans[id]=ans[id]||{};a[f]=v;
+ if(f==="relevant"){if(v==="no")LABELS.slice(1).forEach(l=>a[l[0]]="na");else LABELS.slice(1).forEach(l=>{if(a[l[0]]==="na")delete a[l[0]]});}
+ save();render();}
+function render(){const r=DATA[i],a=ans[r.comment_id]||{};
+ document.getElementById("meta").textContent=`#${i+1}/${DATA.length} · ${r.destination} · ngôn ngữ gốc: ${r.lang}`;
+ document.getElementById("vi").textContent=r.text_vi;
+ const same=r.text===r.text_vi;document.getElementById("origbox").hidden=same;document.getElementById("origbox").open=false;
+ document.getElementById("orig").textContent=r.text;
+ const off=a.relevant==="no";
+ document.getElementById("labels").innerHTML=LABELS.map(([f,name,opts,tip],k)=>
+  `<div class="row"><span title="${tip}">${name}</span><div class="opts" role="group" aria-label="${name}">`+
+  opts.map(o=>`<button type="button" class="${a[f]===o?"on":""}" aria-pressed="${a[f]===o}" ${k>0&&off?"disabled":""} onclick="pick('${f}','${o}')">${o}</button>`).join("")+
+  `</div><div class="hint">${tip}</div></div>`).join("");
+ const n=DATA.filter(d=>complete(ans[d.comment_id])).length;
+ document.getElementById("prog").textContent=`Đã xong ${n}/${DATA.length}`;
+ document.getElementById("fill").style.width=(100*n/DATA.length)+"%";
+ const s=document.getElementById("status");s.textContent=complete(a)?"✓ Đã xong bình luận này":"Chưa xong";s.className=complete(a)?"done":"todo";}
+function go(d){i=Math.min(DATA.length-1,Math.max(0,i+d));render();window.scrollTo(0,0);}
+function nextTodo(){for(let k=0;k<DATA.length;k++){const j=(i+k)%DATA.length;if(!complete(ans[DATA[j].comment_id])){i=j;break;}}render();}
+function exportCsv(){const n=DATA.filter(d=>complete(ans[d.comment_id])).length;
+ if(n<DATA.length&&!confirm(`Còn ${DATA.length-n} bình luận chưa xong. Vẫn tải?`))return;
+ const cols=["comment_id",...LABELS.map(l=>role+"_"+l[0])];
+ const lines=[cols.join(",")].concat(DATA.map(d=>{const a=ans[d.comment_id]||{};return [d.comment_id,...LABELS.map(l=>a[l[0]]||"")].join(",");}));
+ const blob=new Blob(["﻿"+lines.join("\n")],{type:"text/csv"});
+ const u=document.createElement("a");u.href=URL.createObjectURL(blob);u.download=`ket_qua_${role}_${VERSION}.csv`;u.click();}
+document.addEventListener("keydown",e=>{if(document.getElementById("app").hidden)return;if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1);});
+</script></body></html>
