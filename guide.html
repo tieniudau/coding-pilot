@@ -6,7 +6,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Token và component theo UEH UI/UX Design Guide v1.1 (mục 4.5, 7, Phụ lục A) */
-:root{--ueh-teal:#005F69;--ueh-teal-700:#004A52;--ueh-teal-50:#E5F0F1;--ueh-orange:#F26F33;--ueh-orange-700:#C4531F;--ueh-orange-50:#FEEDE5;
+:root{--shadow-pop:0 8px 24px rgba(0,40,45,.14);--ueh-teal:#005F69;--ueh-teal-700:#004A52;--ueh-teal-50:#E5F0F1;--ueh-orange:#F26F33;--ueh-orange-700:#C4531F;--ueh-orange-50:#FEEDE5;
 --bg:#FFFFFF;--bg-subtle:#F2F3F4;--surface:#FFFFFF;--border:#E2E8F0;--border-strong:#CBD5DA;--ink:#1E293B;--muted:#64748B;
 --ok-bg:#E6F2E3;--ok-ink:#2E6B30;--warn-bg:#FBF3DF;--warn-ink:#8A6100;--err-bg:#FDECEA;--err-ink:#B3261E;--info-bg:#E5F0F1;--info-ink:#005F69;
 --font:"Be Vietnam Pro",system-ui,"Segoe UI",Arial,sans-serif;--radius-sm:4px;--radius-md:6px;--radius-lg:10px;
@@ -73,38 +73,53 @@ a{color:var(--ueh-teal)}
 .u-auth form{background:#fff;border-radius:var(--radius-md);padding:20px;width:340px;max-width:100%;display:flex;flex-direction:column;gap:12px}
 .u-auth h3{margin:0;font-size:17px;color:var(--ueh-teal)}
 .u-footer{background:var(--ueh-teal-700);color:#DCE9EA;padding:12px 24px;font-size:12.5px;flex:none}
-/* Bố cục trang mã hóa: trái = bối cảnh, bình luận, mã hóa, điều hướng; phải = tiến độ, hướng dẫn */
-.wrap{flex:1;width:100%;max-width:1280px;margin:0 auto;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;align-items:start}
+/* Bố cục: thanh tiến độ/điều hướng ở trên; trái = bối cảnh + bình luận; phải = mã hóa; hướng dẫn = ngăn kéo bật/tắt */
+.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--border);box-shadow:var(--shadow-1)}
+.barin{max-width:1280px;margin:0 auto;padding:8px 24px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cnum{font-size:16px;font-weight:700;margin-right:4px}
+.bar .sp{flex:1}
+.prog{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);white-space:nowrap}
+.prog .u-progress{width:140px}
+.jump{display:flex;gap:4px;align-items:center}
+.jump .u-input{width:72px;height:36px}
+.wrap{flex:1;width:100%;max-width:1280px;margin:0 auto;padding:20px 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
 .col{display:flex;flex-direction:column;gap:16px;min-width:0}
-aside.col{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}
-aside.col>*{flex:none}
 .panel{background:#fff;border:1px solid #DFE7E8;border-radius:var(--radius-lg);overflow:hidden}
 .panel .bd{padding:14px 16px}
-.ctxline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+.ctxline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:4px}
 .ctxline b{font-size:15px;margin-right:4px}
-.about{font-size:13.5px;margin:0}
-.vid{margin-top:10px;padding-top:10px;border-top:1px solid #EEF2F3}
+.about{font-size:13.5px;margin:0;color:#334155}
+.vid{margin-top:8px;font-size:13.5px}
 .vid a{font-weight:600;text-decoration:none}.vid a:hover{text-decoration:underline}
-.text{font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 0}
-details summary{cursor:pointer;color:var(--ueh-teal);font-size:13.5px;margin-top:10px}
-.lab{border:0;margin:0;padding:12px 0;border-top:1px solid #EEF2F3}
-.lab:first-child{border-top:0;padding-top:0}
-.lab legend{font-weight:600;font-size:14px;padding:0;float:left;width:100%}
-.opts{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px;clear:both}
-.opts .u-btn[aria-pressed=true]{background:var(--ueh-teal-50);border-color:var(--ueh-teal);color:var(--ueh-teal);font-weight:600}
-.opts .u-btn[aria-pressed=true]::before{content:"✓"}
-.navbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff;border:1px solid #DFE7E8;border-radius:var(--radius-lg);padding:12px 14px}
-.navbar .sp{flex:1}
-.jump{display:flex;gap:6px;align-items:center;font-size:13px}
-.jump .u-input{width:84px;height:36px}
-.big{font-size:28px;font-weight:700;color:var(--ueh-teal);line-height:1.2;margin-bottom:8px}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.text{font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.tnote{margin:10px 0 0;display:flex;gap:12px;flex-wrap:wrap;align-items:baseline}
+details summary{cursor:pointer;color:var(--ueh-teal);font-size:13px}
+.coding{position:sticky;top:72px}
+.u-alert.ok{background:var(--ok-bg);border-color:#3D7A3F;margin-bottom:12px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#EEF2F3;border-bottom:1px solid #EEF2F3}
+.step{display:flex;flex-direction:column;align-items:flex-start;gap:0;border:0;background:#fff;padding:6px 10px;font:inherit;cursor:pointer;text-align:left;min-width:0;border-left:3px solid transparent}
+.step:hover{background:var(--bg-subtle)}
+.step:focus-visible{outline:0;box-shadow:inset var(--focus)}
+.step[aria-current=step]{background:var(--ueh-teal-50);border-left-color:var(--ueh-orange)}
+.step:disabled{cursor:default;opacity:.5}
+.step .sn{font-size:11.5px;color:var(--muted)}
+.step .sv{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.qbox{border:0;margin:0;padding:0}
+.qbox legend{padding:0;display:flex;flex-direction:column;gap:2px}
+.qbox .qt{font-size:16px;font-weight:700;line-height:1.4;color:var(--ink)}
+.qtip{font-size:13px;color:#334155;background:var(--bg-subtle);border-left:3px solid var(--ueh-teal);padding:6px 10px;margin:8px 0 10px;border-radius:0 var(--radius-sm) var(--radius-sm) 0}
+.qopts{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.u-btn.opt{height:auto;min-height:40px;padding:6px 12px;white-space:normal;text-align:left;justify-content:flex-start;flex-wrap:wrap;column-gap:8px;row-gap:0}
+.opt .ok{width:20px;height:20px;border-radius:50%;background:var(--bg-subtle);color:#475569;display:grid;place-items:center;font-size:11.5px;font-weight:600;flex:none}
+.opt .ol{font-weight:600}
+.opt .od{flex-basis:100%;padding-left:28px;font-size:12.5px;color:var(--muted);font-weight:400}
+.u-btn.opt[aria-pressed=true]{background:var(--ueh-teal-50);border-color:var(--ueh-teal);color:var(--ueh-teal)}
+.u-btn.opt[aria-pressed=true] .ok{background:var(--ueh-teal);color:#fff}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:#fff;box-shadow:var(--shadow-pop);z-index:20;overflow:auto}
+.drawer .bd{padding:14px 16px}
 .rules{margin:0;padding-left:20px;font-size:13.5px}.rules li{margin:4px 0}
-.defs details{border-top:1px solid #EEF2F3;padding:6px 0}
-.defs summary{margin:0;font-weight:600;color:var(--ink)}
-.defs p{margin:4px 0 2px;font-size:13.5px}
-@media(max-width:1023px){.wrap{grid-template-columns:1fr;padding:16px}aside.col{position:static;max-height:none}}
-@media(max-width:599px){.u-header nav,.u-header .who{display:none}.u-auth .brand{display:none}.navbar .sp{display:none}}
+@media(max-width:1023px){.wrap{grid-template-columns:1fr;padding:16px}.coding{position:static}.barin{padding:8px 16px}}
+@media(max-width:599px){.u-header nav,.u-header .who{display:none}.u-auth .brand{display:none}.bar .sp{display:none}.prog .u-progress{width:80px}.bar{position:static}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 html[lang=vi] body [lang=en],html[lang=en] body [lang=vi]{display:none}
@@ -127,26 +142,27 @@ html[lang=vi] body [lang=en],html[lang=en] body [lang=vi]{display:none}
 <main class="doc" lang="vi"><h1>Hướng dẫn mã hóa bình luận – Pilot đề tài “Đánh đổi giữa phát triển du lịch và bảo tồn”</h1>
 
 <h2>1. Bạn sẽ làm gì</h2>
-<p>Bạn mã hóa <b>271 bình luận YouTube công khai</b> về 15 điểm đến ở <b>Việt Nam, Philippines và Tây Ban Nha</b> trên trang web mã hóa. Với mỗi bình luận, bạn đọc bối cảnh và nội dung bình luận rồi chọn 9 nhãn. Mất khoảng 3–4 giờ, có thể chia làm nhiều buổi.</p>
+<p>Bộ mẫu có <b>271 bình luận YouTube công khai</b> về 15 điểm đến ở <b>Việt Nam, Philippines và Tây Ban Nha</b>. Mỗi người mã hóa được giao ngẫu nhiên <b>90 bình luận</b> trên trang web mã hóa. Với mỗi bình luận, bạn đọc bối cảnh và nội dung bình luận rồi trả lời lần lượt 9 câu hỏi. Mất khoảng 1–1,5 giờ, có thể chia làm nhiều buổi.</p>
 <p><b>Quy tắc bắt buộc:</b></p>
 <ul>
-<li>Làm <b>độc lập</b>: không trao đổi với người mã hóa kia cho tới khi cả hai nộp bài.</li>
+<li>Làm <b>độc lập</b>: không trao đổi với người mã hóa khác cho tới khi mọi người nộp bài.</li>
 <li>Mã hóa theo <b>nội dung chữ của bình luận</b>, không đoán ý người viết ngoài câu chữ. Phần bối cảnh (điểm đến, video) chỉ giúp hiểu bình luận, không dùng để suy ra nhãn. Phân vân giữa hai nhãn: chọn nhãn cụ thể hơn và ghi chú vào sổ riêng (ghi số thứ tự bình luận trên web).</li>
-<li><b>Chọn một ngôn ngữ và giữ nguyên suốt quá trình mã hóa</b> (nút VI | EN ở góc phải trên). Bản tiếng Việt là bản dịch máy có sẵn; bản tiếng Anh dịch bằng Google Translate. Hai người mã hóa nên dùng <b>cùng một ngôn ngữ</b> theo phân công của chủ nhiệm đề tài. Ngôn ngữ bạn đọc được ghi tự động vào kết quả.</li>
+<li><b>Chọn một ngôn ngữ và giữ nguyên suốt quá trình mã hóa</b> (nút VI | EN ở góc phải trên). Bản tiếng Việt là bản dịch máy có sẵn; bản tiếng Anh dịch bằng Google Translate. Mọi người mã hóa nên dùng <b>cùng một ngôn ngữ</b> theo phân công của chủ nhiệm đề tài. Ngôn ngữ bạn đọc được ghi tự động vào kết quả.</li>
 <li>Bản tiếng Việt: ký hiệu [lược dịch] là bài quá dài đã được tóm ý, [không rõ nghĩa] là câu tối nghĩa ngay trong bản gốc, nội dung trong [ngoặc vuông] là chú thích của người dịch. Nút <b>Xem bản gốc</b> mở bình luận gốc; nếu đọc được ngôn ngữ gốc thì đối chiếu thêm. Nếu thấy bản dịch có vẻ sai, mã hóa theo bản dịch và ghi chú vào sổ.</li>
 <li>Không tự dịch lại bằng công cụ khác hoặc AI.</li>
 <li>Các ký hiệu <code>@user</code>, <code>[email]</code>, <code>[phone]</code>, <code>[url]</code> là thông tin cá nhân đã được xóa; không tìm cách khôi phục.</li>
-<li>Không chia sẻ mật khẩu và đường dẫn trang cho người ngoài nhóm.</li>
+<li>Không chia sẻ đường dẫn trang cho người ngoài nhóm.</li>
 </ul>
 
 <h2>2. Dùng trang web mã hóa</h2>
 <ol>
 <li>Mở đường dẫn trang do chủ nhiệm đề tài gửi bằng Chrome, Edge, Firefox hoặc Safari trên máy tính (điện thoại cũng dùng được nhưng khó đọc hơn).</li>
-<li>Ở màn hình đăng nhập, chọn <b>Người mã hóa 1</b> hoặc <b>Người mã hóa 2</b> theo phân công, nhập <b>mật khẩu được cấp riêng</b>, bấm <b>Đăng nhập</b>. Sai mật khẩu thì trang báo lỗi; liên hệ chủ nhiệm đề tài nếu quên.</li>
-<li><b>Cột trái:</b> bối cảnh (điểm đến, quốc gia, loại điểm đến, video chứa bình luận – bấm tên video để mở YouTube), nội dung bình luận, các nhóm nút nhãn, và các nút chuyển: <b>← Trước</b>, <b>Tiếp →</b>, <b>Đến bình luận chưa xong</b>, ô <b>Đến số</b>. Phím mũi tên ← → cũng chuyển bình luận.</li>
-<li><b>Cột phải:</b> tiến độ (số bình luận đã xong) và hướng dẫn tóm tắt, định nghĩa từng nhãn.</li>
-<li>Bấm nút để chọn nhãn; nút đã chọn có dấu ✓. Một bình luận "Đã xong" khi đủ 9 nhãn (hoặc chọn Liên quan = Không).</li>
-<li><b>Tiến độ tự lưu trong trình duyệt</b> của máy đang dùng. Làm tiếp thì dùng <b>cùng máy, cùng trình duyệt</b>; không xóa lịch sử duyệt web và không dùng chế độ ẩn danh trước khi tải kết quả.</li>
+<li>Ở màn hình đầu, nhập <b>Họ và tên</b> và <b>Email</b>, bấm <b>Bắt đầu</b>. Trang giao ngẫu nhiên 90 bình luận theo email của bạn. Lần sau nhập <b>đúng email này</b> để nhận lại đúng phần việc và tiến độ cũ. Bấm <b>Đổi người</b> ở góc trên nếu nhiều người dùng chung máy.</li>
+<li><b>Thanh trên cùng:</b> số thứ tự bình luận, trạng thái, nút <b>← Trước</b>, <b>Tiếp →</b>, <b>Câu chưa xong</b>, ô <b>Đến số</b>, tiến độ, nút <b>Tải kết quả</b> và nút <b>Hướng dẫn</b> (bật/tắt). Phím ← → cũng chuyển bình luận.</li>
+<li><b>Cột trái:</b> bối cảnh (điểm đến, quốc gia, loại điểm đến, video chứa bình luận – bấm tên video để mở YouTube) và nội dung bình luận.</li>
+<li><b>Cột phải:</b> 9 câu hỏi hiện <b>lần lượt từng câu</b>, mỗi câu có hướng dẫn ngắn và mô tả đáp án. Chọn đáp án (bấm hoặc phím số 1–6) thì tự sang câu tiếp. Hàng ô phía trên hiện các câu đã trả lời; bấm vào ô để sửa.</li>
+<li>Một bình luận "Đã xong" khi trả lời đủ 9 câu (hoặc chọn Liên quan = Không).</li>
+<li><b>Tiến độ tự lưu trong trình duyệt</b> của máy đang dùng. Làm tiếp thì dùng <b>cùng máy, cùng trình duyệt, cùng email</b>; không xóa lịch sử duyệt web và không dùng chế độ ẩn danh trước khi tải kết quả.</li>
 </ol>
 
 <h2>3. Các nhãn</h2>
@@ -187,7 +203,7 @@ Có = yes · Không = no · Kinh tế = economy · Môi trường = environment 
 </ul>
 
 <h2>6. Nộp bài</h2>
-<p>Khi cột phải báo đủ <b>271 / 271</b>, bấm <b>Tải kết quả (CSV)</b>. Trình duyệt tải về file <code>ket_qua_coder1_&lt;mã&gt;.csv</code> (hoặc coder2). Gửi file này kèm sổ ghi chú các ca phân vân cho chủ nhiệm đề tài; sổ ghi chú dùng để chỉnh codebook trước vòng mã hóa chính. Có thể tải kết quả giữa chừng để lưu dự phòng; trang sẽ hỏi lại nếu còn bình luận chưa xong.</p>
+<p>Khi thanh trên báo đủ <b>90/90 đã xong</b>, bấm <b>Tải kết quả</b>. Trình duyệt tải về file <code>ket_qua_coder_&lt;mã&gt;_&lt;phiên bản&gt;.csv</code>; file ghi kèm họ tên và email của bạn. Gửi file này kèm sổ ghi chú các ca phân vân cho chủ nhiệm đề tài; sổ ghi chú dùng để chỉnh codebook trước vòng mã hóa chính. Có thể tải kết quả giữa chừng để lưu dự phòng; trang sẽ hỏi lại nếu còn bình luận chưa xong.</p>
 <h2>7. Kiểm chứng bản dịch (dành cho chủ nhiệm đề tài và người đọc tiếng Tây Ban Nha)</h2>
 <ul>
 <li><b>Hai bản dịch độc lập:</b> mỗi bình luận không phải tiếng Việt/Anh có hai bản dịch máy độc lập (tiếng Việt và Google Translate tiếng Anh). Cột <code>coderX_read_in</code> trong kết quả cho biết người mã hóa đọc bản nào, để so sánh nhãn giữa hai bản dịch.</li>
@@ -197,26 +213,27 @@ Có = yes · Không = no · Kinh tế = economy · Môi trường = environment 
 <main class="doc" lang="en"><h1>Comment coding guide – Pilot study “Trade-offs between tourism development and conservation”</h1>
 
 <h2>1. What you will do</h2>
-<p>You will code <b>271 public YouTube comments</b> about 15 destinations in <b>Viet Nam, the Philippines and Spain</b> on the coding website. For each comment, read the context and the comment, then choose 9 labels. It takes about 3–4 hours and can be split over several sessions.</p>
+<p>The sample has <b>271 public YouTube comments</b> about 15 destinations in <b>Viet Nam, the Philippines and Spain</b>. Each coder is randomly assigned <b>90 comments</b> on the coding website. For each comment, read the context and the comment, then answer 9 questions one by one. It takes about 1–1.5 hours and can be split over several sessions.</p>
 <p><b>Mandatory rules:</b></p>
 <ul>
-<li>Work <b>independently</b>: do not discuss with the other coder until both of you have submitted.</li>
+<li>Work <b>independently</b>: do not discuss with other coders until everyone has submitted.</li>
 <li>Code <b>what the comment says</b>; do not guess the writer's intent beyond the words. The context (destination, video) only helps you understand the comment; do not use it to infer labels. If torn between two labels, choose the more specific one and note it in your own log (write down the comment number shown on the website).</li>
-<li><b>Choose one language and keep it for the whole coding task</b> (VI | EN switch, top right). The Vietnamese version is an existing machine translation; the English version is from Google Translate. Both coders should use <b>the same language</b> as assigned by the principal investigator. The language you read in is saved automatically with your results.</li>
+<li><b>Choose one language and keep it for the whole coding task</b> (VI | EN switch, top right). The Vietnamese version is an existing machine translation; the English version is from Google Translate. All coders should use <b>the same language</b> as assigned by the principal investigator. The language you read in is saved automatically with your results.</li>
 <li>Comments written in English are shown as the original. The <b>Show original</b> button opens the original comment; if you can read the original language, check it as well. If a translation looks wrong, code the translation and note it in your log.</li>
 <li>Do not retranslate with other tools or AI.</li>
 <li><code>@user</code>, <code>[email]</code>, <code>[phone]</code>, <code>[url]</code> mark removed personal data; do not try to recover it.</li>
-<li>Do not share your password or the page link with anyone outside the team.</li>
+<li>Do not share the page link with anyone outside the team.</li>
 </ul>
 
 <h2>2. Using the coding website</h2>
 <ol>
 <li>Open the link sent by the principal investigator in Chrome, Edge, Firefox or Safari on a computer (a phone also works but is harder to read).</li>
-<li>On the sign-in screen, choose <b>Coder 1</b> or <b>Coder 2</b> as assigned, enter <b>your own password</b>, and select <b>Sign in</b>. A wrong password shows an error; contact the principal investigator if you forget it.</li>
-<li><b>Left column:</b> context (destination, country, destination type, the video containing the comment – select the video title to open YouTube), the comment, the label buttons, and navigation: <b>← Previous</b>, <b>Next →</b>, <b>Go to next unfinished</b>, and the <b>Go to no.</b> box. The ← → arrow keys also move between comments.</li>
-<li><b>Right column:</b> progress (number of comments done), a short guide and the definition of each label.</li>
-<li>Select a button to choose a label; the chosen button shows a ✓. A comment is “Done” when all 9 labels are chosen (or Relevant = No).</li>
-<li><b>Progress is saved automatically in the browser</b> of the computer you use. To continue, use <b>the same computer and the same browser</b>; do not clear browsing data or use private/incognito mode before downloading your results.</li>
+<li>On the first screen, enter your <b>Full name</b> and <b>Email</b>, then select <b>Start</b>. The page randomly assigns 90 comments based on your email. Next time, enter <b>the same email</b> to get the same comments and your saved progress. Select <b>Switch coder</b> at the top if several people share a computer.</li>
+<li><b>Top bar:</b> comment number, status, <b>← Previous</b>, <b>Next →</b>, <b>Next unfinished</b>, the <b>Go to no.</b> box, progress, <b>Download results</b> and the <b>Guide</b> button (show/hide). The ← → keys also move between comments.</li>
+<li><b>Left column:</b> context (destination, country, destination type, the video containing the comment – select the video title to open YouTube) and the comment.</li>
+<li><b>Right column:</b> the 9 questions appear <b>one at a time</b>, each with a short guide and answer descriptions. Choosing an answer (click or number keys 1–6) moves to the next question. The boxes at the top show your answers; select a box to change it.</li>
+<li>A comment is “Done” when all 9 questions are answered (or Relevant = No).</li>
+<li><b>Progress is saved automatically in the browser</b> of the computer you use. To continue, use <b>the same computer, browser and email</b>; do not clear browsing data or use private/incognito mode before downloading your results.</li>
 </ol>
 
 <h2>3. Labels</h2>
@@ -257,7 +274,7 @@ Yes = yes · No = no · Economy = economy · Environment = environment · Herita
 </ul>
 
 <h2>6. Submitting</h2>
-<p>When the right column shows <b>271 / 271</b>, select <b>Download results (CSV)</b>. The browser downloads <code>ket_qua_coder1_&lt;code&gt;.csv</code> (or coder2). Send this file together with your log of difficult cases to the principal investigator; the log is used to revise the codebook before the main coding round. You can also download results midway as a backup; the page asks for confirmation if some comments are not done yet.</p>
+<p>When the top bar shows <b>90/90 done</b>, select <b>Download results</b>. The browser downloads <code>ket_qua_coder_&lt;code&gt;_&lt;version&gt;.csv</code>; the file includes your name and email. Send this file together with your log of difficult cases to the principal investigator; the log is used to revise the codebook before the main coding round. You can also download results midway as a backup; the page asks for confirmation if some comments are not done yet.</p>
 <h2>7. Translation checks (for the principal investigator and Spanish readers)</h2>
 <ul>
 <li><b>Two independent translations:</b> every comment not written in Vietnamese or English has two independent machine translations (Vietnamese, and English by Google Translate). The <code>coderX_read_in</code> column in the results shows which version a coder read, so labels can be compared across translations.</li>
