@@ -117,6 +117,7 @@ details summary{cursor:pointer;color:var(--ueh-teal);font-size:13px}
 .u-btn.opt[aria-pressed=true] .ok{background:var(--ueh-teal);color:#fff}
 .aitag{margin-left:auto;font-size:11.5px;font-weight:600;color:var(--info-ink);background:var(--info-bg);border-radius:999px;padding:0 8px}
 .step.chg .sv{color:var(--ueh-orange);font-weight:700}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
 .u-alert.info{background:var(--info-bg);border-color:var(--info-ink);margin-bottom:12px}
 .drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:#fff;box-shadow:var(--shadow-pop);z-index:20;overflow:auto}
 .drawer .bd{padding:14px 16px}
@@ -197,10 +198,11 @@ const T={vi:{
  lang:{vi:"tiếng Việt","es/en":"tiếng Tây Ban Nha / Anh",en:"tiếng Anh",tl:"tiếng Philippines (Tagalog, Cebuano, Ilocano)"},
  orig:l=>`Bản gốc, ${l}`,machine:l=>`Bản dịch máy từ ${l}`,showOrig:"Xem bản gốc",
  prev:"← Trước",next:"Tiếp →",todoBtn:"Câu chưa xong",jump:"Đến số",go:"Đi",close:"Đóng",nDoneOf:(a,b)=>`${a}/${b} đã xong`,
- qOf:(k,n)=>`Câu hỏi ${k}/${n}`,backQ:"← Câu hỏi trước",allDone:"Đã kiểm tra bình luận này",review:"Kiểm tra 9 nhãn Claude gán ở các ô phía trên",reviewHelp:" Ô nào sai: bấm vào ô đó để chọn lại (ô đã sửa hiện màu cam). Rồi bấm Xác nhận.",confirm:"Xác nhận ✓",aiTag:"Claude chọn",turnDone:"Bạn đã xong lượt này",turnDoneHelp:"Bấm Tải kết quả, gửi file cho chủ nhiệm đề tài, rồi bấm Nhận lượt khác nếu muốn làm tiếp.",nextComment:"Bình luận tiếp →",editHint:"Bấm vào ô phía trên để sửa câu trả lời.",
+ qOf:(k,n)=>`Câu hỏi ${k}/${n}`,backQ:"← Câu hỏi trước",allDone:"Đã kiểm tra bình luận này",review:"Kiểm tra 9 nhãn Claude gán ở các ô phía trên",reviewHelp:" Đúng hết: bấm Xác nhận. Có nhãn sai: bấm vào ô của nhãn đó (hoặc nút Có nhãn sai) để chọn lại; ô đã sửa hiện màu cam; sửa xong bấm Xác nhận. Câu chưa xác nhận không được tính.",confirm:"Xác nhận ✓",fixBtn:"Có nhãn sai – sửa",aiTag:"Claude chọn",turnDone:"Bạn đã xong lượt này",turnDoneHelp:"Bấm Tải kết quả, gửi file cho chủ nhiệm đề tài, rồi bấm Nhận lượt khác nếu muốn làm tiếp.",nextComment:"Bình luận tiếp →",editHint:"Bấm vào ô phía trên để sửa câu trả lời.",
  keysHint:"Enter xác nhận · phím 1–6 chọn đáp án · ← → chuyển bình luận",
  export:"Tải kết quả",exportConfirm:m=>`Còn ${m} bình luận chưa xong. Vẫn tải kết quả?`,guide:"Hướng dẫn",
- rules:["Mỗi bình luận hiện sẵn 9 nhãn do Claude gán. Việc của bạn: kiểm tra đúng hay sai, sửa nhãn sai, rồi bấm Xác nhận.",
+ rules:["Mỗi bình luận hiện sẵn 9 nhãn do Claude gán. Đúng hết: bấm Xác nhận. Có nhãn sai: bấm vào ô đó (hoặc nút Có nhãn sai – sửa), chọn lại, rồi bấm Xác nhận.",
+  "Câu chưa xác nhận không được tính: file kết quả để trống câu đó.",
   "Đọc bình luận và tự nghĩ câu trả lời trước khi nhìn nhãn của Claude. Đừng chấp nhận chỉ vì đã có sẵn: chỉ Xác nhận khi bạn cũng sẽ chọn đúng như vậy.",
   "Xét theo nội dung chữ của bình luận, không đoán ý ngoài câu chữ. Bối cảnh (điểm đến, video) chỉ giúp hiểu bình luận.",
   "Đổi Liên quan sang Không thì 8 nhãn còn lại thành na; đổi sang Có thì phải chọn lại 8 nhãn kia.",
@@ -221,10 +223,11 @@ const T={vi:{
  lang:{vi:"Vietnamese","es/en":"Spanish / English",en:"English",tl:"Philippine languages (Tagalog, Cebuano, Ilocano)"},
  orig:l=>`Original, ${l}`,machine:l=>`Machine translation (Google) from ${l}`,showOrig:"Show original",
  prev:"← Previous",next:"Next →",todoBtn:"Next unfinished",jump:"Go to no.",go:"Go",close:"Close",nDoneOf:(a,b)=>`${a}/${b} done`,
- qOf:(k,n)=>`Question ${k}/${n}`,backQ:"← Previous question",allDone:"This comment is checked",review:"Check the 9 labels Claude assigned in the boxes above",reviewHelp:" If one is wrong, select that box and choose again (changed boxes turn orange). Then select Confirm.",confirm:"Confirm ✓",aiTag:"Claude",turnDone:"You have finished this turn",turnDoneHelp:"Select Download results, send the file to the principal investigator, then Take another turn if you wish.",nextComment:"Next comment →",editHint:"Select a box above to change an answer.",
+ qOf:(k,n)=>`Question ${k}/${n}`,backQ:"← Previous question",allDone:"This comment is checked",review:"Check the 9 labels Claude assigned in the boxes above",reviewHelp:" All correct: select Confirm. A label is wrong: select its box (or Fix a label) and choose again; changed boxes turn orange; then select Confirm. Unconfirmed comments are not counted.",confirm:"Confirm ✓",fixBtn:"Fix a label",aiTag:"Claude",turnDone:"You have finished this turn",turnDoneHelp:"Select Download results, send the file to the principal investigator, then Take another turn if you wish.",nextComment:"Next comment →",editHint:"Select a box above to change an answer.",
  keysHint:"Enter confirms · keys 1–6 choose an answer · ← → move between comments",
  export:"Download results",exportConfirm:m=>`${m} comments are not done yet. Download results anyway?`,guide:"Guide",
- rules:["Each comment shows the 9 labels Claude assigned. Your job: check each one, fix any wrong label, then select Confirm.",
+ rules:["Each comment shows the 9 labels Claude assigned. All correct: select Confirm. A label is wrong: select its box (or Fix a label), choose again, then select Confirm.",
+  "Unconfirmed comments are not counted: the results file leaves them blank.",
   "Read the comment and decide your own answer before looking at Claude's label. Do not accept a label just because it is there: confirm only if you would choose the same.",
   "Judge what the comment says; do not guess beyond the words. Context (destination, video) only helps you understand the comment.",
   "Changing Relevant to No sets the other 8 labels to na; changing it to Yes means choosing those 8 labels again.",
@@ -338,7 +341,9 @@ function renderCoding(a){
    box.firstChild.append(el("b",null,t("review")),el("span",null,t("reviewHelp")));
    const cb=el("button","u-btn primary",t("confirm"));cb.type="button";cb.id="confirm";
    cb.onclick=()=>{a._ok=true;a._lang=L;a._turn=me.turn;save();nextTodo();};
-   q.replaceChildren(box,cb,el("p","help",t("keysHint")));return;}
+   const fb=el("button","u-btn",t("fixBtn"));fb.type="button";fb.onclick=()=>{step=0;render();};
+   const row=el("div","btns");row.append(cb,fb);
+   q.replaceChildren(box,row,el("p","help",t("keysHint")));return;}
   const box=el("div","u-alert ok");box.setAttribute("role","status");box.append(el("div",null,null));
   const all=D.rows.every(d=>complete(ans[d.comment_id]));
   box.firstChild.append(el("b",null,t(all?"turnDone":"allDone")),el("span",null,t(all?"turnDoneHelp":"editHint")));
@@ -381,7 +386,7 @@ function exportCsv(){
  if(nd<D.rows.length&&!confirm(t("exportConfirm")(D.rows.length-nd)))return;
  const q=s=>/[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s,id=me.id;
  const cols=["comment_id",...LABELS.map(l=>id+"_"+l[0]),id+"_read_in",id+"_turn",id+"_name",id+"_email"];
- const lines=[cols.join(",")].concat(D.rows.map(d=>{const a=ans[d.comment_id]||{};return [d.comment_id,...LABELS.map(l=>a[l[0]]||""),a._lang||"",me.turn,q(me.name),q(me.email)].join(",");}));
+ const lines=[cols.join(",")].concat(D.rows.map(d=>{const a=ans[d.comment_id]||{};return [d.comment_id,...LABELS.map(l=>complete(a)?a[l[0]]:""),a._lang||"",me.turn,q(me.name),q(me.email)].join(",");}));
  const u=document.createElement("a");u.href=URL.createObjectURL(new Blob(["﻿"+lines.join("\n")],{type:"text/csv"}));
  u.download=`ket_qua_luot${String(me.turn).padStart(2,"0")}_${id}_${DATA.version}.csv`;document.body.appendChild(u);u.click();u.remove();}
 $("export").onclick=exportCsv;
