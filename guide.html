@@ -115,6 +115,9 @@ details summary{cursor:pointer;color:var(--ueh-teal);font-size:13px}
 .opt .od{flex-basis:100%;padding-left:28px;font-size:12.5px;color:var(--muted);font-weight:400}
 .u-btn.opt[aria-pressed=true]{background:var(--ueh-teal-50);border-color:var(--ueh-teal);color:var(--ueh-teal)}
 .u-btn.opt[aria-pressed=true] .ok{background:var(--ueh-teal);color:#fff}
+.aitag{margin-left:auto;font-size:11.5px;font-weight:600;color:var(--info-ink);background:var(--info-bg);border-radius:999px;padding:0 8px}
+.step.chg .sv{color:var(--ueh-orange);font-weight:700}
+.u-alert.info{background:var(--info-bg);border-color:var(--info-ink);margin-bottom:12px}
 .drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:#fff;box-shadow:var(--shadow-pop);z-index:20;overflow:auto}
 .drawer .bd{padding:14px 16px}
 .rules{margin:0;padding-left:20px;font-size:13.5px}.rules li{margin:4px 0}
@@ -142,7 +145,7 @@ html[lang=vi] body [lang=en],html[lang=en] body [lang=vi]{display:none}
 <main class="doc" lang="vi"><h1>Hướng dẫn mã hóa bình luận – Pilot đề tài “Đánh đổi giữa phát triển du lịch và bảo tồn”</h1>
 
 <h2>1. Bạn sẽ làm gì</h2>
-<p>Bộ mẫu có <b>271 bình luận YouTube công khai</b> về 15 điểm đến ở <b>Việt Nam, Philippines và Tây Ban Nha</b>. Việc mã hóa chia thành <b>lượt, mỗi lượt 10 bình luận</b> (khoảng 10–15 phút). <b>Vòng 1</b> gồm lượt 1–27, phủ hết mẫu; một người mã hóa toàn bộ, máy (mô hình ngôn ngữ) là người mã hóa thứ hai. <b>Vòng 2</b> gồm lượt 28–32: mã lại 50 bình luận đầu <b>sau ít nhất 1 tuần</b> kể từ khi xong vòng 1, không xem lại kết quả cũ (trang tự lưu vòng 2 riêng). Mức khớp giữa hai lần mã của bạn là mốc để đánh giá máy. Với mỗi bình luận, bạn đọc bối cảnh và nội dung rồi trả lời lần lượt 9 câu hỏi.</p>
+<p>Bộ mẫu có <b>271 bình luận YouTube công khai</b> về 15 điểm đến ở <b>Việt Nam, Philippines và Tây Ban Nha</b>. <b>Claude (mô hình ngôn ngữ) đã gán 9 nhãn</b> cho mọi bình luận theo bộ mã ở mục 3. Việc của bạn là <b>kiểm tra</b> nhãn của Claude trên <b>50 bình luận</b> chọn ngẫu nhiên (30 câu Claude cho là liên quan, 20 câu không liên quan), chia thành <b>5 lượt, mỗi lượt 10 bình luận</b> (khoảng 5–10 phút một lượt). Mỗi bình luận: đọc, tự nghĩ câu trả lời, so với nhãn của Claude, sửa nhãn sai rồi bấm <b>Xác nhận</b>. Tỉ lệ nhãn Claude đúng là bằng chứng để dùng Claude cho toàn bộ dữ liệu.</p>
 <p><b>Quy tắc bắt buộc:</b></p>
 <ul>
 <li>Làm <b>độc lập</b>: không trao đổi với người mã hóa khác cho tới khi mọi người nộp bài.</li>
@@ -160,8 +163,8 @@ html[lang=vi] body [lang=en],html[lang=en] body [lang=vi]{display:none}
 <li>Ở màn hình đầu, nhập <b>Lượt số</b> (lượt bạn nhận theo phân công của chủ nhiệm đề tài), <b>Họ và tên</b> và <b>Email</b>, bấm <b>Bắt đầu</b>. Dưới ô Lượt số trang ghi rõ lượt đó gồm bình luận nào. Dùng <b>cùng một email</b> cho mọi lượt. Làm xong lượt: bấm <b>Tải kết quả</b>, gửi file, rồi bấm <b>Nhận lượt khác</b> ở góc trên nếu muốn làm tiếp. Nhập lại số lượt cũ thì tiến độ cũ vẫn còn.</li>
 <li><b>Thanh trên cùng:</b> số thứ tự bình luận, trạng thái, nút <b>← Trước</b>, <b>Tiếp →</b>, <b>Câu chưa xong</b>, ô <b>Đến số</b>, tiến độ, nút <b>Tải kết quả</b> và nút <b>Hướng dẫn</b> (bật/tắt). Phím ← → cũng chuyển bình luận.</li>
 <li><b>Cột trái:</b> bối cảnh (điểm đến, quốc gia, loại điểm đến, video chứa bình luận – bấm tên video để mở YouTube) và nội dung bình luận.</li>
-<li><b>Cột phải:</b> 9 câu hỏi hiện <b>lần lượt từng câu</b>, mỗi câu có hướng dẫn ngắn và mô tả đáp án. Chọn đáp án (bấm hoặc phím số 1–6) thì tự sang câu tiếp. Hàng ô phía trên hiện các câu đã trả lời; bấm vào ô để sửa.</li>
-<li>Một bình luận "Đã xong" khi trả lời đủ 9 câu (hoặc chọn Liên quan = Không).</li>
+<li><b>Cột phải:</b> hàng 9 ô hiện <b>nhãn Claude đã gán</b>. Ô nào sai: bấm vào ô đó, câu hỏi hiện ra kèm hướng dẫn ngắn, đáp án Claude chọn có thẻ <b>Claude chọn</b>; chọn đáp án đúng (bấm hoặc phím số 1–6). Ô đã sửa hiện <b>màu cam</b>. Đổi Liên quan sang Có thì trang hỏi lần lượt 8 nhãn còn lại.</li>
+<li>Kiểm tra xong 9 ô thì bấm <b>Xác nhận ✓</b> (hoặc phím Enter): bình luận chuyển sang "Đã xong" và trang sang câu tiếp. Chỉ xác nhận khi chính bạn cũng sẽ chọn như vậy, đừng chấp nhận vì nhãn đã có sẵn.</li>
 <li><b>Tiến độ tự lưu trong trình duyệt</b> của máy đang dùng. Làm tiếp thì dùng <b>cùng máy, cùng trình duyệt, cùng email</b>; không xóa lịch sử duyệt web và không dùng chế độ ẩn danh trước khi tải kết quả.</li>
 </ol>
 
@@ -213,7 +216,7 @@ Có = yes · Không = no · Kinh tế = economy · Môi trường = environment 
 <main class="doc" lang="en"><h1>Comment coding guide – Pilot study “Trade-offs between tourism development and conservation”</h1>
 
 <h2>1. What you will do</h2>
-<p>The sample has <b>271 public YouTube comments</b> about 15 destinations in <b>Viet Nam, the Philippines and Spain</b>. Coding is split into <b>turns of 10 comments</b> (about 10–15 minutes each). <b>Round 1</b> is turns 1–27 and covers the whole sample; one person codes all of it and the machine (a language model) is the second coder. <b>Round 2</b> is turns 28–32: the first 50 comments coded again <b>at least 1 week</b> after round 1 ends, without looking at earlier answers (the page stores round 2 separately). Agreement between your two passes is the benchmark for judging the machine. For each comment, read the context and the comment, then answer 9 questions one by one.</p>
+<p>The sample has <b>271 public YouTube comments</b> about 15 destinations in <b>Viet Nam, the Philippines and Spain</b>. <b>Claude (a language model) has assigned the 9 labels</b> to every comment using the codebook in section 3. Your job is to <b>check</b> Claude's labels on <b>50 comments</b> chosen at random (30 that Claude judged relevant, 20 it judged not relevant), split into <b>5 turns of 10 comments</b> (about 5–10 minutes each). For each comment: read it, decide your own answer, compare it with Claude's label, fix any wrong label, then select <b>Confirm</b>. The share of labels Claude got right is the evidence for using Claude on the full data.</p>
 <p><b>Mandatory rules:</b></p>
 <ul>
 <li>Work <b>independently</b>: do not discuss with other coders until everyone has submitted.</li>
@@ -231,8 +234,8 @@ Có = yes · Không = no · Kinh tế = economy · Môi trường = environment 
 <li>On the first screen, enter the <b>Turn number</b> (assigned by the principal investigator), your <b>Full name</b> and <b>Email</b>, then select <b>Start</b>. Under the Turn number box the page shows which comments that turn contains. Use <b>the same email</b> for every turn. When a turn is done, select <b>Download results</b>, send the file, then <b>Take another turn</b> at the top if you wish. Entering an earlier turn number brings back your saved progress.</li>
 <li><b>Top bar:</b> comment number, status, <b>← Previous</b>, <b>Next →</b>, <b>Next unfinished</b>, the <b>Go to no.</b> box, progress, <b>Download results</b> and the <b>Guide</b> button (show/hide). The ← → keys also move between comments.</li>
 <li><b>Left column:</b> context (destination, country, destination type, the video containing the comment – select the video title to open YouTube) and the comment.</li>
-<li><b>Right column:</b> the 9 questions appear <b>one at a time</b>, each with a short guide and answer descriptions. Choosing an answer (click or number keys 1–6) moves to the next question. The boxes at the top show your answers; select a box to change it.</li>
-<li>A comment is “Done” when all 9 questions are answered (or Relevant = No).</li>
+<li><b>Right column:</b> a row of 9 boxes shows <b>the labels Claude assigned</b>. If one is wrong, select that box: the question appears with its short guide, and Claude's answer carries a <b>Claude</b> tag; choose the right answer (click or number keys 1–6). Changed boxes turn <b>orange</b>. Changing Relevant to Yes makes the page ask the other 8 labels one by one.</li>
+<li>When all 9 boxes are checked, select <b>Confirm ✓</b> (or press Enter): the comment becomes “Done” and the page moves on. Confirm only if you would choose the same yourself; do not accept a label just because it is there.</li>
 <li><b>Progress is saved automatically in the browser</b> of the computer you use. To continue, use <b>the same computer, browser and email</b>; do not clear browsing data or use private/incognito mode before downloading your results.</li>
 </ol>
 

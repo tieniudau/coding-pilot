@@ -115,6 +115,9 @@ details summary{cursor:pointer;color:var(--ueh-teal);font-size:13px}
 .opt .od{flex-basis:100%;padding-left:28px;font-size:12.5px;color:var(--muted);font-weight:400}
 .u-btn.opt[aria-pressed=true]{background:var(--ueh-teal-50);border-color:var(--ueh-teal);color:var(--ueh-teal)}
 .u-btn.opt[aria-pressed=true] .ok{background:var(--ueh-teal);color:#fff}
+.aitag{margin-left:auto;font-size:11.5px;font-weight:600;color:var(--info-ink);background:var(--info-bg);border-radius:999px;padding:0 8px}
+.step.chg .sv{color:var(--ueh-orange);font-weight:700}
+.u-alert.info{background:var(--info-bg);border-color:var(--info-ink);margin-bottom:12px}
 .drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:#fff;box-shadow:var(--shadow-pop);z-index:20;overflow:auto}
 .drawer .bd{padding:14px 16px}
 .rules{margin:0;padding-left:20px;font-size:13.5px}.rules li{margin:4px 0}
@@ -182,8 +185,8 @@ details summary{cursor:pointer;color:var(--ueh-teal);font-size:13px}
 <script>
 "use strict";
 const T={vi:{
- nav:"Mã hóa bình luận",navGuide:"Hướng dẫn",fullGuide:"Xem hướng dẫn mã hóa đầy đủ (mở tab mới)",navAria:"Điều hướng chính",navAria2:"Chuyển bình luận",sys:"Mã hóa bình luận",sysSub:"Pilot · Đánh đổi giữa phát triển du lịch và bảo tồn",
- loginTitle:"Thông tin người mã hóa",nameLabel:"Họ và tên",emailLabel:"Email",turnLabel:"Lượt số",noHelp:(S,P,R,d,k,r,a,b)=>`Mỗi lượt ${S} bình luận. Vòng 1: lượt 1–${P}, phủ hết mẫu. Vòng 2: lượt ${P+1}–${P+R}, mã lại ${d} bình luận đầu sau ít nhất 1 tuần, không xem lại kết quả cũ.`+(k?` Lượt ${k} (vòng ${r}): bình luận ${a}–${b}.`:""),
+ nav:"Kiểm tra nhãn",navGuide:"Hướng dẫn",fullGuide:"Xem bộ mã đầy đủ (mở tab mới)",navAria:"Điều hướng chính",navAria2:"Chuyển bình luận",sys:"Kiểm tra nhãn Claude",sysSub:"Pilot · Đánh đổi giữa phát triển du lịch và bảo tồn",
+ loginTitle:"Thông tin người kiểm tra",nameLabel:"Họ và tên",emailLabel:"Email",turnLabel:"Lượt số",noHelp:(S,P,R,d,k,r,a,b)=>`Mỗi lượt ${S} bình luận, gồm lượt 1–${P}.`+(k?` Lượt ${k}: bình luận ${a}–${b}.`:""),
  emailHelp:"Dùng cùng một email cho mọi lượt bạn làm.",
  login:"Bắt đầu",badInfo:"Thông tin chưa hợp lệ",badInfoHelp:"Nhập lượt số (từ 1), họ tên và một email đúng định dạng.",badTurn:"Không có lượt này",badTurnHelp:"Kiểm tra lại số lượt: dòng gợi ý dưới ô Lượt số ghi các lượt hiện có.",dupTurn:"Bạn đã mã hóa các bình luận này",dupTurnHelp:"Lượt này trùng bình luận với lượt bạn đã làm ở vòng khác. Hãy nhận lượt khác.",
  loading:"Đang tải dữ liệu...",loaded:(v,n)=>`Bộ dữ liệu ${v} · ${n} bình luận`,pickFile:"Không tải được dữ liệu tự động. Chọn file data.json:",
@@ -194,21 +197,20 @@ const T={vi:{
  lang:{vi:"tiếng Việt","es/en":"tiếng Tây Ban Nha / Anh",en:"tiếng Anh",tl:"tiếng Philippines (Tagalog, Cebuano, Ilocano)"},
  orig:l=>`Bản gốc, ${l}`,machine:l=>`Bản dịch máy từ ${l}`,showOrig:"Xem bản gốc",
  prev:"← Trước",next:"Tiếp →",todoBtn:"Câu chưa xong",jump:"Đến số",go:"Đi",close:"Đóng",nDoneOf:(a,b)=>`${a}/${b} đã xong`,
- qOf:(k,n)=>`Câu hỏi ${k}/${n}`,backQ:"← Câu hỏi trước",allDone:"Đã mã hóa xong bình luận này",turnDone:"Bạn đã xong lượt này",turnDoneHelp:"Bấm Tải kết quả, gửi file cho chủ nhiệm đề tài, rồi bấm Nhận lượt khác nếu muốn làm tiếp.",nextComment:"Bình luận tiếp →",editHint:"Bấm vào ô phía trên để sửa câu trả lời.",
- keysHint:"Phím 1–6 chọn đáp án · ← → chuyển bình luận",
+ qOf:(k,n)=>`Câu hỏi ${k}/${n}`,backQ:"← Câu hỏi trước",allDone:"Đã kiểm tra bình luận này",review:"Kiểm tra 9 nhãn Claude gán ở các ô phía trên",reviewHelp:" Ô nào sai: bấm vào ô đó để chọn lại (ô đã sửa hiện màu cam). Rồi bấm Xác nhận.",confirm:"Xác nhận ✓",aiTag:"Claude chọn",turnDone:"Bạn đã xong lượt này",turnDoneHelp:"Bấm Tải kết quả, gửi file cho chủ nhiệm đề tài, rồi bấm Nhận lượt khác nếu muốn làm tiếp.",nextComment:"Bình luận tiếp →",editHint:"Bấm vào ô phía trên để sửa câu trả lời.",
+ keysHint:"Enter xác nhận · phím 1–6 chọn đáp án · ← → chuyển bình luận",
  export:"Tải kết quả",exportConfirm:m=>`Còn ${m} bình luận chưa xong. Vẫn tải kết quả?`,guide:"Hướng dẫn",
- rules:["Mỗi lượt 10 bình luận. Làm xong lượt: bấm Tải kết quả, gửi file, rồi bấm Nhận lượt khác nếu muốn làm tiếp.","Làm độc lập: không trao đổi với người mã hóa khác, không dùng AI hay công cụ dịch khác.",
-  "Mã hóa theo nội dung chữ của bình luận, không đoán ý ngoài câu chữ. Bối cảnh (điểm đến, video) chỉ giúp hiểu bình luận.",
-  "Trả lời lần lượt từng câu hỏi; hướng dẫn ngắn nằm ngay dưới câu hỏi. Chọn Không ở câu Liên quan thì bình luận xong luôn.",
+ rules:["Mỗi bình luận hiện sẵn 9 nhãn do Claude gán. Việc của bạn: kiểm tra đúng hay sai, sửa nhãn sai, rồi bấm Xác nhận.",
+  "Đọc bình luận và tự nghĩ câu trả lời trước khi nhìn nhãn của Claude. Đừng chấp nhận chỉ vì đã có sẵn: chỉ Xác nhận khi bạn cũng sẽ chọn đúng như vậy.",
+  "Xét theo nội dung chữ của bình luận, không đoán ý ngoài câu chữ. Bối cảnh (điểm đến, video) chỉ giúp hiểu bình luận.",
+  "Đổi Liên quan sang Không thì 8 nhãn còn lại thành na; đổi sang Có thì phải chọn lại 8 nhãn kia.",
   "Phân vân giữa hai đáp án: chọn đáp án cụ thể hơn và ghi số bình luận vào sổ ghi chú.",
-  "Giữ một ngôn ngữ (VI hoặc EN) suốt quá trình. Ngôn ngữ bạn đọc được ghi kèm kết quả.",
   "Bản tiếng Việt: [lược dịch] là bài dài đã tóm ý, [không rõ nghĩa] là câu tối nghĩa ngay trong bản gốc, [ngoặc vuông] là chú thích của người dịch.",
-  "@user, [email], [phone], [url] là thông tin cá nhân đã xóa; không tìm cách khôi phục.",
   "Tiến độ tự lưu trong trình duyệt này: làm tiếp trên cùng máy, cùng trình duyệt, cùng email.",
-  "Xong thì bấm Tải kết quả và gửi file CSV cho chủ nhiệm đề tài."]
+  "Xong mỗi lượt (11 câu): bấm Tải kết quả và lưu file CSV vào thư mục Pilot."]
 },en:{
- nav:"Comment coding",navGuide:"Guide",fullGuide:"Open the full coding guide (new tab)",navAria:"Main navigation",navAria2:"Move between comments",sys:"Comment coding",sysSub:"Pilot · Trade-offs between tourism development and conservation",
- loginTitle:"Coder information",nameLabel:"Full name",emailLabel:"Email",turnLabel:"Turn number",noHelp:(S,P,R,d,k,r,a,b)=>`Each turn has ${S} comments. Round 1: turns 1–${P}, covering the whole sample. Round 2: turns ${P+1}–${P+R}, the first ${d} comments coded again at least 1 week later, without looking at earlier answers.`+(k?` Turn ${k} (round ${r}): comments ${a}–${b}.`:""),
+ nav:"Label check",navGuide:"Guide",fullGuide:"Open the full codebook (new tab)",navAria:"Main navigation",navAria2:"Move between comments",sys:"Checking Claude's labels",sysSub:"Pilot · Trade-offs between tourism development and conservation",
+ loginTitle:"Checker information",nameLabel:"Full name",emailLabel:"Email",turnLabel:"Turn number",noHelp:(S,P,R,d,k,r,a,b)=>`Each turn has ${S} comments; turns 1–${P}.`+(k?` Turn ${k}: comments ${a}–${b}.`:""),
  emailHelp:"Use the same email for every turn you take.",
  login:"Start",badInfo:"Information is not valid",badInfoHelp:"Enter a turn number (from 1), your full name and a valid email address.",badTurn:"This turn does not exist",badTurnHelp:"Check the turn number: the note under the Turn number box lists the available turns.",dupTurn:"You have already coded these comments",dupTurnHelp:"This turn has the same comments as a turn you did in another round. Please take another turn.",
  loading:"Loading data...",loaded:(v,n)=>`Dataset ${v} · ${n} comments`,pickFile:"Could not load the data automatically. Choose the data.json file:",
@@ -219,17 +221,16 @@ const T={vi:{
  lang:{vi:"Vietnamese","es/en":"Spanish / English",en:"English",tl:"Philippine languages (Tagalog, Cebuano, Ilocano)"},
  orig:l=>`Original, ${l}`,machine:l=>`Machine translation (Google) from ${l}`,showOrig:"Show original",
  prev:"← Previous",next:"Next →",todoBtn:"Next unfinished",jump:"Go to no.",go:"Go",close:"Close",nDoneOf:(a,b)=>`${a}/${b} done`,
- qOf:(k,n)=>`Question ${k}/${n}`,backQ:"← Previous question",allDone:"This comment is fully coded",turnDone:"You have finished this turn",turnDoneHelp:"Select Download results, send the file to the principal investigator, then Take another turn if you wish.",nextComment:"Next comment →",editHint:"Select a box above to change an answer.",
- keysHint:"Keys 1–6 choose an answer · ← → move between comments",
+ qOf:(k,n)=>`Question ${k}/${n}`,backQ:"← Previous question",allDone:"This comment is checked",review:"Check the 9 labels Claude assigned in the boxes above",reviewHelp:" If one is wrong, select that box and choose again (changed boxes turn orange). Then select Confirm.",confirm:"Confirm ✓",aiTag:"Claude",turnDone:"You have finished this turn",turnDoneHelp:"Select Download results, send the file to the principal investigator, then Take another turn if you wish.",nextComment:"Next comment →",editHint:"Select a box above to change an answer.",
+ keysHint:"Enter confirms · keys 1–6 choose an answer · ← → move between comments",
  export:"Download results",exportConfirm:m=>`${m} comments are not done yet. Download results anyway?`,guide:"Guide",
- rules:["Each turn has 10 comments. When a turn is done: select Download results, send the file, then Take another turn if you wish.","Work independently: do not discuss with other coders, and do not use AI or other translation tools.",
-  "Code what the comment says; do not guess beyond the words. Context (destination, video) only helps you understand the comment.",
-  "Answer the questions one by one; a short guide sits under each question. If Relevant is No, the comment is done.",
+ rules:["Each comment shows the 9 labels Claude assigned. Your job: check each one, fix any wrong label, then select Confirm.",
+  "Read the comment and decide your own answer before looking at Claude's label. Do not accept a label just because it is there: confirm only if you would choose the same.",
+  "Judge what the comment says; do not guess beyond the words. Context (destination, video) only helps you understand the comment.",
+  "Changing Relevant to No sets the other 8 labels to na; changing it to Yes means choosing those 8 labels again.",
   "If torn between two answers, choose the more specific one and note the comment number in your log.",
-  "Keep one language (VI or EN) throughout. The language you read in is saved with your results.",
-  "@user, [email], [phone], [url] mark removed personal data; do not try to recover it.",
   "Progress is saved in this browser: continue on the same computer, browser and email.",
-  "When finished, select Download results and send the CSV file to the principal investigator."]
+  "After each turn (11 comments): select Download results and save the CSV file in the Pilot folder."]
 }};
 const OPT={yes:["Có","Yes"],no:["Không","No"],economy:["Kinh tế","Economy"],environment:["Môi trường","Environment"],heritage:["Di sản – văn hóa","Heritage & culture"],
  livelihood:["Sinh kế – đời sống","Livelihood"],infrastructure:["Hạ tầng","Infrastructure"],governance:["Quản lý – chính sách","Governance & policy"],
@@ -277,7 +278,7 @@ function applyLang(){
  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===L));
  document.querySelectorAll("[data-i]").forEach(e=>{const v=t(e.dataset.i);if(typeof v==="string")e.textContent=v;});
  document.querySelectorAll("[data-i-aria]").forEach(e=>e.setAttribute("aria-label",t(e.dataset.iAria)));
- document.title=L==="vi"?"Mã hóa bình luận – Pilot du lịch – UEH":"Comment coding – Tourism pilot – UEH";
+ document.title=L==="vi"?"Kiểm tra nhãn – Pilot du lịch – UEH":"Label check – Tourism pilot – UEH";
  $("dataStatus").textContent=DATA?t("loaded")(DATA.version,DATA.rows.length):($("manual").hidden?t("loading"):"");
  const k=$("loginErr").dataset.k;if(!$("loginErr").hidden&&k){$("errTitle").textContent=t(k);$("errHelp").textContent=" "+t(k+"Help");}
  $("rules").replaceChildren(...t("rules").map(s=>{const x=document.createElement("li");x.textContent=s;return x;}));
@@ -315,9 +316,10 @@ $("logout").onclick=()=>{$("guide").hidden=true;D=null;me=null;ans={};$("app").h
 
 /* ---- Mã hóa: từng câu hỏi một ---- */
 const key=()=>"coding_pilot_"+DATA.version+"_"+me.id;
-function complete(a){return !!(a&&a.relevant&&(a.relevant==="no"||LABELS.every(l=>a[l[0]])));}
+function filled(a){return !!(a&&a.relevant&&(a.relevant==="no"||LABELS.every(l=>a[l[0]])));}
+function complete(a){return filled(a)&&a._ok===true;}  // xong = người kiểm tra đã bấm Xác nhận
 function save(){localStorage.setItem(key(),JSON.stringify(ans));}
-function firstOpen(a){if(complete(a))return LABELS.length;const k=LABELS.findIndex(l=>!(a||{})[l[0]]);return k<0?LABELS.length:k;}
+function firstOpen(a){if(filled(a))return LABELS.length;const k=LABELS.findIndex(l=>!(a||{})[l[0]]);return k<0?LABELS.length:k;}
 function pick(f,v){const id=D.rows[i].comment_id,a=ans[id]=ans[id]||{};a[f]=v;a._lang=L;a._turn=me.turn;
  if(f==="relevant"){if(v==="no")LABELS.slice(1).forEach(l=>a[l[0]]="na");else LABELS.slice(1).forEach(l=>{if(a[l[0]]==="na")delete a[l[0]];});}
  save();step=firstOpen(a);render();}
@@ -327,10 +329,16 @@ function renderCoding(a){
  $("steps").replaceChildren(...LABELS.map(([f,name],k)=>{
   const b=el("button","step");b.type="button";b.disabled=k>0&&off;b.dataset.f=f;
   if(k===step)b.setAttribute("aria-current","step");
+  if(a[f]!==D.rows[i].ai[f])b.classList.add("chg");
   b.append(el("span","sn",name[LI()]),el("span","sv",a[f]&&a[f]!=="na"?OPT[a[f]][LI()]:(a[f]==="na"?"na":"–")));
   b.onclick=()=>{step=k;render();};return b;}));
  const q=$("q");
  if(step>=LABELS.length){
+  if(!a._ok){const box=el("div","u-alert info");box.append(el("div",null,null));
+   box.firstChild.append(el("b",null,t("review")),el("span",null,t("reviewHelp")));
+   const cb=el("button","u-btn primary",t("confirm"));cb.type="button";cb.id="confirm";
+   cb.onclick=()=>{a._ok=true;a._lang=L;a._turn=me.turn;save();nextTodo();};
+   q.replaceChildren(box,cb,el("p","help",t("keysHint")));return;}
   const box=el("div","u-alert ok");box.setAttribute("role","status");box.append(el("div",null,null));
   const all=D.rows.every(d=>complete(ans[d.comment_id]));
   box.firstChild.append(el("b",null,t(all?"turnDone":"allDone")),el("span",null,t(all?"turnDoneHelp":"editHint")));
@@ -340,7 +348,7 @@ function renderCoding(a){
  const fs=el("fieldset","qbox"),lg=el("legend");lg.append(el("span","meta",t("qOf")(step+1,LABELS.length)),el("span","qt",question[LI()]));
  const list=el("div","qopts");
  opts.forEach((o,k)=>{const b=el("button","u-btn opt");b.type="button";b.dataset.v=o;b.setAttribute("aria-pressed",a[f]===o);
-  b.append(el("span","ok",String(k+1)),el("span","ol",OPT[o][LI()]));if(desc&&desc[o])b.append(el("span","od",desc[o][LI()]));
+  b.append(el("span","ok",String(k+1)),el("span","ol",OPT[o][LI()]));if(D.rows[i].ai[f]===o)b.append(el("span","aitag",t("aiTag")));if(desc&&desc[o])b.append(el("span","od",desc[o][LI()]));
   b.onclick=()=>pick(f,o);list.appendChild(b);});
  fs.append(lg,el("p","qtip",tip[LI()]),list);
  const back=el("button","u-btn ghost sm",t("backQ"));back.type="button";back.disabled=step===0;back.onclick=()=>{step=Math.max(0,step-1);render();};
@@ -363,7 +371,7 @@ function render(){
  $("pBar").setAttribute("aria-valuemax",n);$("pBar").setAttribute("aria-valuenow",nd);$("pBar").setAttribute("aria-label",t("nDoneOf")(nd,n));
  $("prev").disabled=i===0;$("next").disabled=i===n-1;$("jumpTo").placeholder=String(i+1);
 }
-function moveTo(k){i=k;step=firstOpen(ans[D.rows[i].comment_id]);$("origBox").open=false;render();window.scrollTo(0,0);}
+function moveTo(k){i=k;const r=D.rows[k];ans[r.comment_id]=ans[r.comment_id]||{...r.ai};step=firstOpen(ans[D.rows[i].comment_id]);$("origBox").open=false;render();window.scrollTo(0,0);}
 function go(d){moveTo(Math.min(D.rows.length-1,Math.max(0,i+d)));}
 function nextTodo(){let j=i;for(let k=1;k<=D.rows.length;k++){const x=(i+k)%D.rows.length;if(!complete(ans[D.rows[x].comment_id])){j=x;break;}}moveTo(j);}
 $("prev").onclick=()=>go(-1);$("next").onclick=()=>go(1);$("todo").onclick=nextTodo;
@@ -382,7 +390,8 @@ $("guideBtn").onclick=()=>toggleGuide($("guide").hidden);$("guideClose").onclick
 document.addEventListener("keydown",e=>{
  if(e.key==="Escape"&&!$("guide").hidden)toggleGuide(false);
  if(!D||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.metaKey||e.ctrlKey||e.altKey)return;
- if(e.key==="ArrowRight")go(1);else if(e.key==="ArrowLeft")go(-1);
+ if(e.key==="Enter"&&$("confirm")){e.preventDefault();$("confirm").click();}
+ else if(e.key==="ArrowRight")go(1);else if(e.key==="ArrowLeft")go(-1);
  else if(/^[1-9]$/.test(e.key)&&step<LABELS.length){const [f,,,,opts]=LABELS[step],o=opts[+e.key-1],a=ans[D.rows[i].comment_id]||{};if(o&&!(step>0&&a.relevant==="no"))pick(f,o);}
 });
 applyLang();
